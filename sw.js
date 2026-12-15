@@ -1,7 +1,9 @@
 /* Offline support: the page and the sky data are cached so the planetarium and calendar work in the field without a network.
-   Page: network first, so a new version arrives as soon as there is a connection. Everything else: served from cache, refreshed in the background.
-   Bump VERSION when files are renamed or removed. */
-var VERSION = 'kosmos-v2';
+   Page: network first, so a new version arrives as soon as there is a connection.
+   Everything else: served from cache; it is fetched again only when VERSION changes (2.2: no more re-downloading
+   the 1.5 MB star catalogue in the background on every visit).
+   Bump VERSION with every release. */
+var VERSION = 'kosmos-v2.3';
 var CORE = [
   './',
   'index.html',
@@ -11,7 +13,9 @@ var CORE = [
   'sky/catalog.json',
   'sky/stars.txt',
   'sky/starcons.txt',
-  'sky/milkyway.jpg'
+  'sky/milkyway.jpg',
+  'sky/stardist.txt',
+  'sky/dsodist.json'
 ];
 /* fonts and the orbit library; forecasts (Open-Meteo, CelesTrak, NOAA) are not cached here, the page keeps them itself */
 var FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
@@ -49,8 +53,6 @@ self.addEventListener('fetch', function (e) {
   }
 
   e.respondWith(caches.match(req).then(function (hit) {
-    var net = fetch(req).then(function (res) { return put(req, res); });
-    if (hit) { e.waitUntil(net.catch(function () {})); return hit; }
-    return net;
+    return hit || fetch(req).then(function (res) { return put(req, res); });
   }));
 });

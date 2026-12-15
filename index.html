@@ -297,6 +297,9 @@ dl.gloss dd{margin:2px 0 0;color:var(--muted);font-size:15px}
 .pl-hud.bl{left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto;max-width:calc(100% - 24px)}
 .pl-ibtn{font:600 15px/1 var(--f-body);color:var(--fg);background:rgba(16,21,43,.82);border:1px solid var(--line);border-radius:10px;min-width:36px;height:36px;padding:0 10px;cursor:pointer}
 .pl-ibtn:hover{border-color:var(--accent)}
+.pl-ibtn[hidden]{display:none}
+.pl-ibtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#plMotion svg{display:block;margin:auto}
 .pl-dir{font:500 12px/1 var(--f-mono);min-width:32px;height:30px;padding:0 8px}
 .pl-info{position:absolute;right:12px;bottom:12px;width:min(300px,calc(100% - 24px));background:rgba(12,16,34,.92);border:1px solid var(--line);border-radius:12px;padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pl-info-head{display:flex;justify-content:space-between;gap:10px;align-items:start}
@@ -515,6 +518,83 @@ nav.sections a:hover{color:var(--fg);background:var(--panel2)}
 /* tonight */
 .tn-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:-12px 0 18px}
 .tn-bar .btn{white-space:normal;text-align:left}
+/* 2.2: night score */
+.ns{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.ns-num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:600 30px/1 var(--f-mono);flex:none;border:2px solid currentColor}
+.ns-num.good{color:#5fd39a}.ns-num.mid{color:#f1c56f}.ns-num.bad{color:#f08a7a}
+.ns p{margin:0}.ns small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+/* 2.2: guided tour in the planetarium */
+.pl-trip-go{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 14px}
+.pl-trip-go .muted{font-size:14px}
+.pl-trip{position:absolute;left:12px;right:12px;top:58px;margin:0 auto;max-width:560px;z-index:5;display:flex;gap:8px;align-items:center;background:rgba(8,11,28,.9);border:1px solid rgba(241,197,111,.5);border-radius:14px;padding:10px 10px 10px 12px;color:#f2e9d6}
+.pl-trip[hidden]{display:none}
+.pl-wrap.trip-on .pl-hud.tl,.pl-wrap.quiz-on .pl-hud.tl{visibility:hidden}
+/* 2.3: year summary, calendar poster, install */
+.yr canvas{display:block;width:100%;max-width:360px;height:auto;border-radius:12px;margin:12px 0;background:#0a0d1c}
+.cp{grid-column:1 / -1;order:3}
+.cp-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+.cp-grid canvas{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#0a0d1c}
+@media (max-width:640px){ .cp-grid{grid-template-columns:minmax(0,1fr)} .cp-grid canvas{max-width:340px} }
+.inst-bar{position:fixed;z-index:900;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px}
+.inst-bar[hidden]{display:none}
+.inst-bar img{border-radius:10px;flex:none}
+.inst-bar p{margin:0;flex:1;min-width:180px;font-size:14px;color:var(--muted)}
+.inst-bar p b{display:block;color:var(--fg);font-size:15px}
+.inst-how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.inst-how li{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:15px}
+.inst-how li b{display:block;margin-bottom:2px}
+/* 2.3: constellation trainer, light pollution */
+.pl-quiz-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.pl-quiz-btns .linkbtn{color:#f1c56f;font-size:14px}
+.pl-lp input[type=range]{width:100%}
+.pl-lp .pl-msg{min-height:3em}
+.pl-trip-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}
+.pl-trip-t small{color:#f1c56f;font:500 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.pl-trip-t b{font-size:16px}
+/* 2.2: meteor counter and planet visibility */
+.ev-extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-top:28px;align-items:start}
+.mc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.mc-top .f{flex:1;min-width:160px}
+.mc-hit{display:block;width:100%;padding:26px 12px;border-radius:16px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:600 22px/1.2 var(--f-text,inherit);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mc-hit:active,.mc-hit.pop{background:rgba(241,197,111,.18)}
+.mc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}
+.mc-stats b{display:block;font:600 26px/1.1 var(--f-mono)}
+.mc-stats span{font-size:12px;color:var(--muted)}
+.mc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.pv-wrap{overflow-x:auto}
+.pv{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:12px}
+.pv-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font:500 11px/1 var(--f-mono);color:var(--muted);overflow:hidden}
+.pv-months span{overflow:hidden;white-space:nowrap}
+@media (max-width:420px){ .pv-months{font-size:9px;letter-spacing:-.02em} }
+.pv-row{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--panel2,rgba(127,127,127,.08))}
+.pv-row i{flex:1}
+.pv-row i.e{background:#f1c56f}.pv-row i.m{background:#7fa8ff}.pv-row i.n{background:#b49cf0}.pv-row i.a{background:#9fd8a8}
+.pv-name{font-size:14px}
+.pv-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.pv-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pv-sum{margin:14px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}
+@media (max-width:900px){ .ev-extra{grid-template-columns:minmax(0,1fr)} }
+/* 2.2: the Sun today */
+.sun-today{margin-top:28px}
+.sun-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.sun-imgs figure{margin:0}
+.sun-imgs img{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:#000;object-fit:cover}
+.sun-imgs figcaption{font-size:14px;margin-top:8px;color:var(--muted)}
+.sun-imgs figcaption b{color:var(--fg);display:block}
+@media (max-width:560px){ .sun-imgs{grid-template-columns:minmax(0,1fr)} .sun-imgs img{max-width:340px;margin:0 auto} }
+/* 2.2: what is that bright dot */
+.br{margin-top:16px}
+.br-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.br-dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;max-width:260px}
+.br-dirs .chip-b{padding:12px 4px;text-align:center;white-space:normal}
+.br-dirs .br-up{font-size:12px;line-height:1.15}
+.br-out .tn-list{margin-top:6px}
+.br-lead{margin:0 0 6px;font-size:18px}
+.br-tip{margin:14px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:900px){ .br-grid{grid-template-columns:minmax(0,1fr);gap:16px} .br-dirs{max-width:none} }
+/* 2.2: share a planetarium object */
+.pl-info-head .pl-head-btns{display:flex;gap:4px;align-items:center;margin-top:0;flex:none}
+.pl-share svg{display:block}
 .tn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b b" "c d d" "e e e";gap:16px}
 .tn-a{grid-area:a}.tn-b{grid-area:b}.tn-c{grid-area:c}.tn-d{grid-area:d}.tn-e{grid-area:e}
 .tn-grid h3{font-size:24px;margin-bottom:10px}
@@ -755,6 +835,18 @@ nav.sections a:hover{color:var(--fg);background:var(--panel2)}
 .kp-bars b.k5{background:var(--warn)}.kp-bars b.k7{background:var(--bad)}
 .kp-ax{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;font:500 11px var(--f-mono);color:var(--muted)}
 @media (max-width:900px){ .cond-grid{grid-template-columns:minmax(0,1fr)} }
+/* 2.2: star map for a chosen date */
+.sm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.sm-form .field-row{margin:14px 0}
+.sm-form .f-wide{grid-column:1 / -1}
+.sm-opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0}
+.sm-opts label{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.sm-opts input{width:auto;accent-color:var(--accent);margin:0}
+.sm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sm-preview{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4 / 5}
+.sm-preview canvas{display:block;width:100%;height:100%}
+.sm-preview p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:20px;text-align:center;color:var(--muted)}
+@media (max-width:900px){ .sm-grid{grid-template-columns:minmax(0,1fr)} }
 /* daily object and question, moon calendar, planet test */
 .dl-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
 .od-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
@@ -784,7 +876,7 @@ nav.sections a:hover{color:var(--fg);background:var(--panel2)}
 .pt-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 @media (max-width:900px){ .dl-grid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:560px){ .od-row,.pt-res{grid-template-columns:minmax(0,1fr)} .od-row img{width:100%;height:190px} .pt-res img{margin:auto} .mc-day small{display:none} .mc-grid{gap:4px} }
-/* observing diary */
+/* 2.3: observing diary */
 .dy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
 .dy-side{display:grid;gap:20px;min-width:0}
 .dy-num{font:500 44px/1 var(--f-mono);color:var(--accent);font-variant-numeric:tabular-nums}
@@ -816,9 +908,88 @@ nav.sections a:hover{color:var(--fg);background:var(--panel2)}
 .dy-notes p{margin:6px 0 0;font-size:15px;white-space:pre-wrap}
 .dy-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 @media (max-width:900px){ .dy-grid{grid-template-columns:minmax(0,1fr)} }
-.ny-count{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:22px;padding:9px 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:rgba(16,21,43,.62);color:var(--fg);font-size:15px}
-.ny-count[hidden]{display:none}
+/* 2.3: New Year season, switched on by date in the NEW YEAR script */
+html.ny,html.ny .space{--bg:#190a0e;--panel:#2b1216;--panel2:#3d1b1f;--line:#6a3a2e;--fg:#fdf3e4;--muted:#e2cbb6;--accent:#f8d06c;--cool:#ffc66e;--header-bg:rgba(36,11,16,.94)}
+@media (prefers-color-scheme:light){
+  html.ny:not([data-theme="dark"]):not([data-site-theme="dark"]){--bg:#fdf3e4;--panel:#fffaf0;--panel2:#f8e5cf;--line:#e4c39a;--fg:#2c1513;--muted:#62423a;--accent:#8c5a00;--cool:#a8201f;--header-bg:rgba(255,248,236,.94)}
+}
+html.ny[data-theme="light"]:not([data-site-theme="dark"]),html.ny[data-site-theme="light"]{--bg:#fdf3e4;--panel:#fffaf0;--panel2:#f8e5cf;--line:#e4c39a;--fg:#2c1513;--muted:#62423a;--accent:#8c5a00;--cool:#a8201f;--header-bg:rgba(255,248,236,.94)}
+html.ny .pl-ibtn{background:rgba(43,18,22,.86)}
+html.ny .ny-count{background:rgba(70,16,22,.78)}
+html.ny section.block > .wrap .eyebrow{color:var(--accent)}
+/* bands of deep red between sections keep the long page from reading as one colour */
+html.ny section.block:nth-of-type(even){background:linear-gradient(180deg,rgba(150,20,32,.34),rgba(120,16,28,.2))}
+html.ny[data-site-theme="light"] section.block:nth-of-type(even){background:linear-gradient(180deg,rgba(214,70,60,.13),rgba(214,70,60,.06))}
+/* the night sky of the first screen sits on the body, under the tree, so the tree stays visible there too */
+/* a soft dark veil under the text keeps it readable while the aurora moves behind it */
+html.ny .hero-main{position:relative}
+html.ny .hero-main::before{content:"";position:absolute;inset:-34px -56px -30px -64px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(5,5,12,.84) 0%,rgba(5,5,12,.74) 58%,rgba(5,5,12,0) 100%)}
+html.ny .hero-main h1,html.ny .hero-main .eyebrow,html.ny .hero-main .lead{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.72)}
+html.ny .hero .lead{color:#fff8ec}
+html.ny body{background:linear-gradient(180deg,#05060d 0%,#0a0912 58%,#190a0e 100%) top/100% var(--ny-hero-h,720px) no-repeat,var(--bg)}
+html.ny header.top{box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 42%,transparent)}
+html.ny .panel,html.ny .sky{border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+html.ny h2{text-shadow:0 1px 18px rgba(248,190,90,.14)}
+.ny-aurora{position:absolute;left:0;top:0;width:100%;height:86%;pointer-events:none;filter:blur(5px);mix-blend-mode:screen;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.ny-defs{position:absolute;width:0;height:0;overflow:hidden}
+.ny section.block{position:relative}
+.ny-sec{position:absolute;left:0;right:0;top:0;height:76px;overflow:hidden;pointer-events:none}
+.ny-sec svg{display:block;width:100%;height:100%}
+.ny-sec.idle .ny-halo,.ny-sec.idle .ny-glass{animation-play-state:paused}
+.ny-balls{position:absolute;top:0;display:flex;gap:18px;pointer-events:none}
+.ny-balls.r{right:max(26px,calc(50% - 540px))}
+.ny-ball{transform-origin:50% 0;animation:ny-sway 7s ease-in-out infinite alternate;display:block}
+@keyframes ny-sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.ny section.block > .wrap{position:relative}
+.ny .panel,.ny .sky,.ny .sm-preview{position:relative}
+.ny .panel::before,.ny .sky::before{content:"";position:absolute;left:10px;right:10px;top:-1px;height:15px;pointer-events:none;border-radius:15px 15px 0 0;background:repeat-x top/120px 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cpath fill='%23f6f7f1' d='M0 0H120V3C112 3 111 9 104 9S96 4 88 4 80 13 71 13 63 5 54 5 46 8 38 8 30 3 22 3 13 11 7 11 3 4 0 3Z'/%3E%3C/svg%3E")}
+.ny-land.flow{position:static;margin-bottom:-1px}
+.ny-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:12px}
+.ny-head .s-head{margin-bottom:20px}
+.ny-tree{position:fixed;right:-2vw;bottom:0;width:min(clamp(230px,23vw,400px),44vh);aspect-ratio:2/3;z-index:0;pointer-events:none}
+.ny-tree canvas,.ny-tree svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nyTree .ny-tree{position:relative;right:auto;bottom:auto;width:min(58vw,220px);z-index:auto}
+.ny-wave{transform-box:view-box;transform-origin:172px 88px;animation:ny-wave .9s ease-in-out infinite alternate}
+@keyframes ny-wave{from{transform:rotate(-20deg)}to{transform:rotate(16deg)}}
+.ny-fly{position:fixed;left:0;top:clamp(78px,12vh,120px);width:clamp(180px,22vw,320px);z-index:31;pointer-events:none;animation:ny-fly 36s linear -30s infinite;will-change:transform}
+.ny-fly svg{display:block;width:100%;height:auto;animation:ny-bob 3.2s ease-in-out infinite alternate}
+.ny-nofly .ny-fly{display:none}
+@keyframes ny-fly{0%{transform:translateX(-112%)}46%{transform:translateX(calc(100vw + 12%))}100%{transform:translateX(calc(100vw + 12%))}}
+@keyframes ny-bob{from{transform:translateY(-9px) rotate(-3deg)}to{transform:translateY(9px) rotate(1.5deg)}}
+.ny-legs-a{animation:ny-leg .46s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.ny-legs-b{animation:ny-leg .46s ease-in-out -.46s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ny-leg{from{transform:rotate(-24deg)}to{transform:rotate(26deg)}}
+.ny-spark{animation:ny-spark 1.3s ease-in-out infinite}
+@keyframes ny-spark{0%,100%{opacity:.15}50%{opacity:1}}
+@media (max-width:899px){ .ny-head{grid-template-columns:minmax(0,1fr)} #nyTree{justify-self:center} }
+.ny-land{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(92px,12vw,150px);pointer-events:none;display:block}
+.ny .hero-grid{position:relative;z-index:1;padding-bottom:clamp(120px,14vw,176px)}
+.ny-garland{position:absolute;left:0;right:0;top:100%;height:76px;overflow:hidden;pointer-events:none;transition:opacity .3s}
+.ny-garland.away{opacity:0}
+.ny-garland svg{display:block;width:100%;height:100%}
+.ny-wire{fill:none;stroke:#23402f;stroke-width:1.5}
+.ny-wire.b{stroke:#10231a;stroke-width:1.2}
+.ny-halo{animation:ny-halo var(--d,4s) ease-in-out var(--o,0s) infinite}
+.ny-glass{animation:ny-glass var(--d,4s) ease-in-out var(--o,0s) infinite}
+@keyframes ny-halo{0%,100%{opacity:1}38%{opacity:.82}46%{opacity:.34}54%{opacity:.9}72%{opacity:.62}}
+@keyframes ny-glass{0%,100%{opacity:1}46%{opacity:.68}72%{opacity:.86}}
+.ny-count{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:22px;padding:9px 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:rgba(16,21,43,.62);color:var(--fg);text-decoration:none;font-size:15px}
 .ny-count b{font:500 16px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+.ny-count:hover{border-color:var(--accent)}
+.ny .eyebrow::before{content:"✦";margin-right:8px;color:#ef4a43}
+.ny .btn.primary{background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#fff));border-color:var(--accent)}
+.ny-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.ny-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.ny-list li{display:flex;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ny-list li:last-child{border-bottom:0;padding-bottom:0}
+.ny-list b{white-space:nowrap}
+.ny-list span{color:var(--muted);text-align:right}
+.ny-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.ny-foot{margin:0 0 14px;font-family:var(--f-display);font-size:24px;color:var(--accent)}
+@media (max-width:900px){ .ny-grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:980px){ .ny-balls{display:none} }
+@media (prefers-reduced-motion:reduce){ .ny-halo,.ny-glass,.ny-ball{animation:none} .ny-fly{display:none} }
 
 .pl-row select.pl-country{flex:0 0 auto;width:auto}
 /* header: the name wraps to two lines so the section links never overlap it */
@@ -893,6 +1064,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
         <a href="#mooncal"><b>Лунный календарь</b><small>Фазы Луны и тёмные ночи</small></a>
         <a href="#planet-test"><b>Какая ты планета?</b><small>Весёлый тест</small></a>
         <a href="#diary"><b>Дневник наблюдений</b><small>Отметки, достижения и записи</small></a>
+        <a href="#skymap"><b>Звёздная карта</b><small>Небо на любую дату в подарок</small></a>
+        <a href="#install" data-inst><b>Приложение на телефон</b><small>Установить сайт и пользоваться без интернета</small></a>
         <a href="#kids"><b>Детям</b><small>Вес и возраст на других планетах</small></a>
         <a href="#quiz"><b>Викторина</b><small>12 вопросов с разбором</small></a>
         <a href="#calc"><b>Калькуляторы</b><small>Кеплер, скорости, Вин, расстояния</small></a>
@@ -943,6 +1116,19 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="inst-bar" id="instBar" role="region" aria-label="Установить приложение" hidden>
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <p><b>Сайт можно установить как приложение</b>Иконка на экране и работа без интернета</p>
+  <div class="row"><button type="button" class="btn primary" data-inst>Установить</button><button type="button" class="linkbtn" id="instNo">Не сейчас</button></div>
+</div>
+<div class="dlg" id="instDlg" hidden>
+  <div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="instT">
+    <h2 id="instT">Приложение на телефон</h2>
+    <p class="muted">Сайт установится как обычное приложение: иконка на экране, открывается без адресной строки, планетарий и календарь работают без интернета. Ничего скачивать из магазинов не нужно.</p>
+    <div id="instHow"></div>
+    <div class="row"><button type="button" class="btn primary" id="instGo" hidden>Установить сейчас</button><button type="button" class="btn" id="instClose">Закрыть</button></div>
+  </div>
+</div>
 
 <main id="main" tabindex="-1">
 <section class="hero space" aria-labelledby="heroTitle">
@@ -955,7 +1141,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
         <a class="btn primary big" href="#tonight">Что видно сегодня вечером <span aria-hidden="true">→</span></a>
         <a class="btn big ghost" href="#start">С чего начать</a>
       </div>
-      <p class="ny-count" id="nyCount" hidden></p>
     </div>
     <aside class="sky" aria-labelledby="skyTitle">
       <div class="sky-head">
@@ -1038,6 +1223,20 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
       <div class="panel tn-d"><h3>Для бинокля и телескопа</h3><ul class="tn-list" id="tnDso"><li class="tn-empty">Подбираю объекты под ваше небо…</li></ul></div>
       <div class="panel tn-e"><h3>Ближайшие события</h3><div id="tnEvents"></div><a class="more" href="#events">Весь календарь <span aria-hidden="true">→</span></a></div>
     </div>
+    <div class="panel br" id="bright">
+      <div class="br-grid">
+        <div>
+          <h3>Что это яркое на небе?</h3>
+          <p class="muted">Видите яркую «звезду» и не знаете, что это? Выберите сторону, куда смотрите.</p>
+          <div class="br-dirs" role="group" aria-label="Сторона горизонта">
+            <button type="button" class="chip-b" data-br="315">СЗ</button><button type="button" class="chip-b" data-br="0">С</button><button type="button" class="chip-b" data-br="45">СВ</button>
+            <button type="button" class="chip-b" data-br="270">З</button><button type="button" class="chip-b br-up" data-br="up">Над головой</button><button type="button" class="chip-b" data-br="90">В</button>
+            <button type="button" class="chip-b" data-br="225">ЮЗ</button><button type="button" class="chip-b" data-br="180">Ю</button><button type="button" class="chip-b" data-br="135">ЮВ</button>
+          </div>
+        </div>
+        <div class="br-out" id="brOut" aria-live="polite"><p class="muted">Где север, подскажет компас в телефоне. Полярная звезда всегда на севере.</p></div>
+      </div>
+    </div>
     <div class="cond-grid">
       <div class="panel cond-wx" id="wx">
         <div class="cond-head"><h3>Облачность этой ночью</h3><span class="muted cond-src">прогноз Open-Meteo</span></div>
@@ -1067,6 +1266,15 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
       <div class="panel"><h3>Объект дня</h3><div id="odBox"><p class="muted">Выбираю объект для вашего неба…</p></div></div>
       <div class="panel"><span class="qd-streak" id="qdStreak"></span><h3>Вопрос дня</h3><div id="qdBox"></div></div>
     </div>
+    <div class="panel sun-today" id="sunToday">
+      <h3>Солнце сегодня</h3>
+      <p class="muted">Свежие снимки космической обсерватории NASA SDO, обновляются несколько раз в час. Никогда не смотрите на Солнце без специального фильтра: это опасно для глаз.</p>
+      <div class="sun-imgs">
+        <figure><img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg" alt="Солнце в видимом свете, снимок SDO" loading="lazy" decoding="async" width="512" height="512"><figcaption><b>В обычном свете</b>Тёмные точки — солнечные пятна. Каждое больше Земли.</figcaption></figure>
+        <figure><img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_0304.jpg" alt="Солнце в ультрафиолете, снимок SDO" loading="lazy" decoding="async" width="512" height="512"><figcaption><b>В ультрафиолете</b>Видны протуберанцы и вспышки: раскалённый газ над поверхностью.</figcaption></figure>
+      </div>
+      <p class="note" id="sunNote">Снимки: NASA/SDO, команды AIA и HMI.</p>
+    </div>
   </div>
 </section>
 
@@ -1078,11 +1286,13 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
       <h2>Планетарий: небо с Земли</h2>
       <p>Так небо выглядит над вашим местом, если выйти на улицу: 41 тысяча звёзд, Млечный Путь, планеты и туманности. Схема Солнечной системы со стороны находится в разделе <a href="#system">«Вид сверху»</a>.</p>
     </div>
+    <div class="pl-trip-go"><button type="button" class="btn primary" id="plTripGo">Экскурсия по небу</button><button type="button" class="btn" id="plQuizGo">Тренажёр созвездий</button><span class="muted">Экскурсия покажет самое интересное над вами, тренажёр научит находить созвездия</span></div>
     <div class="pl-wrap space" id="plWrap">
       <canvas id="skyGL" aria-hidden="true"></canvas>
       <canvas id="skyCanvas" tabindex="0" aria-label="Карта звёздного неба. Стрелки поворачивают вид, плюс и минус меняют увеличение, двойной щелчок приближает."></canvas>
       <div class="pl-hud tl"><b id="plTime"></b><span id="plPhase"></span><span id="plLoading">Загружаю звёздный каталог…</span></div>
       <div class="pl-hud tr">
+        <button type="button" class="pl-ibtn" id="plMotion" aria-pressed="false" aria-label="Наводить телефон на небо" title="Наведите телефон на небо" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18" r="1.1" fill="currentColor"/></svg></button>
         <button type="button" class="pl-ibtn" id="plHelp" aria-label="Как пользоваться планетарием" title="Подсказка">?</button>
         <button type="button" class="pl-ibtn" id="plZoomOut" aria-label="Уменьшить">−</button>
         <button type="button" class="pl-ibtn" id="plZoomIn" aria-label="Увеличить">+</button>
@@ -1103,8 +1313,20 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
           <li><b>Нажмите на звезду или планету</b>, чтобы открыть карточку с высотой и направлением.</li>
           <li><b>Двойной щелчок</b> приближает выбранное место.</li>
           <li>С клавиатуры: стрелки поворачивают, клавиши <kbd>+</kbd> и <kbd>−</kbd> меняют увеличение.</li>
+          <li><b>На телефоне</b> нажмите кнопку с телефоном и наведите его на небо: планетарий покажет, что перед вами. Если направление сбилось, поправьте его, потянув небо пальцем.</li>
         </ul>
         <button type="button" class="btn primary" id="plTourOk">Понятно</button>
+      </div>
+      <div class="pl-trip" id="plTrip" role="region" aria-label="Экскурсия по небу" aria-live="polite" hidden>
+        <button type="button" class="pl-ibtn" id="plTripPrev" aria-label="Предыдущий объект">‹</button>
+        <div class="pl-trip-t"><small id="plTripN"></small><b id="plTripName"></b><span id="plTripNote"></span></div>
+        <button type="button" class="pl-ibtn" id="plTripNext" aria-label="Следующий объект">›</button>
+        <button type="button" class="pl-ibtn" id="plTripX" aria-label="Закончить экскурсию">×</button>
+      </div>
+      <div class="pl-trip pl-quiz" id="plQuiz" role="region" aria-label="Тренажёр созвездий" aria-live="polite" hidden>
+        <div class="pl-trip-t"><small id="plQuizN"></small><b id="plQuizName"></b><span id="plQuizNote"></span>
+          <span class="pl-quiz-btns"><button type="button" class="linkbtn" id="plQuizHint">Подсказка</button><button type="button" class="linkbtn" id="plQuizSkip">Другое созвездие</button></span></div>
+        <button type="button" class="pl-ibtn" id="plQuizX" aria-label="Закончить тренировку">×</button>
       </div>
       <div class="pl-info" id="plInfo" hidden></div>
     </div>
@@ -1139,6 +1361,21 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
           <label class="pl-toggle"><input type="checkbox" data-opt="grid">Сетка</label>
           <label class="pl-toggle"><input type="checkbox" data-opt="ground">Земля</label>
         </div>
+      </div>
+      <div class="pl-group pl-lp"><span>Засветка неба</span>
+        <input id="plLp" type="range" min="1" max="9" step="1" value="4" aria-label="Засветка по шкале Бортля, от 1 до 9">
+        <div class="pl-speed-scale" aria-hidden="true"><span>тайга</span><span>пригород</span><span>центр города</span></div>
+        <p class="pl-msg" id="plLpTxt"></p>
+        <div class="pl-row"><button type="button" class="btn" id="plLpMine">Как у меня</button></div>
+      </div>
+      <div class="pl-group"><span>Поле зрения прибора</span>
+        <div class="pl-row"><select id="plInst" aria-label="Прибор">
+          <option value="eye">Без прибора</option>
+          <option value="b7">Бинокль 7×50</option><option value="b10">Бинокль 10×50</option><option value="b15">Бинокль 15×70</option>
+          <option value="s30">Смарт-телескоп Seestar S30</option><option value="s50">Смарт-телескоп Seestar S50</option>
+          <option value="t70">Телескоп 70/700, окуляр 25 мм</option><option value="t130">Телескоп 130/900, окуляр 25 мм</option><option value="t200">Телескоп 200/1200, окуляр 25 мм</option>
+        </select></div>
+        <p class="pl-msg" id="plInstTxt"></p>
       </div>
       <form class="pl-group" id="plSearch"><span>Найти на небе</span>
         <div class="pl-row"><input id="plQ" list="plList" placeholder="Вега, Сатурн, M31, Плеяды" aria-label="Название объекта"><button class="btn" type="submit">Найти</button></div>
@@ -1213,6 +1450,49 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     </div>
     <div class="ev-list" id="evList"><p class="muted">Считаю события…</p></div>
     <p class="note">Время указано по часам вашего устройства. Пики звездопадов приблизительные, ±1 сутки. Затмения и положения планет рассчитаны библиотекой Astronomy Engine.</p>
+    <div class="ev-extra">
+      <div class="panel" id="mc">
+        <h3>Счётчик метеоров</h3>
+        <p class="muted">Для ночи звездопада: нажимайте большую кнопку на каждый метеор. Сайт посчитает, сколько их в час, и запишет результат в дневник.</p>
+        <div class="mc-top">
+          <label class="f" for="mcShower">Звездопад<select id="mcShower"></select></label>
+        </div>
+        <button type="button" class="mc-hit" id="mcHit">+1 метеор</button>
+        <div class="mc-stats" aria-live="polite">
+          <div><b id="mcN">0</b><span>метеоров</span></div>
+          <div><b id="mcTime">0:00</b><span>время</span></div>
+          <div><b id="mcRate">—</b><span>в час</span></div>
+        </div>
+        <div class="mc-btns">
+          <button type="button" class="btn" id="mcStart">Старт</button>
+          <button type="button" class="btn" id="mcUndo">−1</button>
+          <button type="button" class="btn" id="mcSave">В дневник</button>
+          <button type="button" class="linkbtn" id="mcReset">Начать заново</button>
+        </div>
+        <p class="note">Экран не гаснет, пока идёт счёт. Чтобы глаза не теряли темновую привычку, включите красный режим сайта.</p>
+      </div>
+      <div class="panel cp" id="cp">
+        <h3 id="cpT">Астрономический календарь на год</h3>
+        <p class="muted">Плакат со всеми затмениями, звездопадами, противостояниями планет и фазами Луны для вашего места. Распечатайте на A4 или A3 и повесьте на стену или подарите.</p>
+        <div class="cp-grid">
+          <canvas id="cpCanvas" width="2480" height="3508" role="img" aria-label="Плакат: астрономический календарь"></canvas>
+          <div>
+            <div class="field-row">
+              <label class="f" for="cpYear">Год<select id="cpYear"></select></label>
+              <label class="f" for="cpTheme">Оформление<select id="cpTheme"><option value="night">Ночное небо</option><option value="paper">Светлое, для печати</option></select></label>
+            </div>
+            <div class="sm-actions"><button type="button" class="btn primary" id="cpSave">Скачать плакат (PNG)</button></div>
+            <p class="note" id="cpNote">Время — по часам вашего устройства. Плакат рисуется прямо на странице и никуда не отправляется.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="pv">
+        <h3>Когда видны планеты</h3>
+        <p class="muted">На год вперёд для вашего места: после заката, в полночь и перед рассветом.</p>
+        <div class="pv-wrap"><div id="pvBody"><p class="muted">Считаю видимость планет…</p></div></div>
+        <div class="pv-legend"><span><i style="background:#f1c56f"></i>вечером</span><span><i style="background:#7fa8ff"></i>утром</span><span><i style="background:#b49cf0"></i>ночью</span><span><i style="background:#9fd8a8"></i>всю ночь</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1374,6 +1654,12 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
           <div class="dy-bar"><i id="dyBar"></i></div>
           <ul class="dy-ach" id="dyAch"></ul>
         </div>
+        <div class="panel yr" id="yr">
+          <h3 id="yrT">Мой космический год</h3>
+          <p class="muted">Итоги года из вашего дневника — картинкой, чтобы сохранить или отправить друзьям.</p>
+          <canvas id="yrCanvas" width="1080" height="1350" role="img" aria-label="Итоги года наблюдений"></canvas>
+          <div class="sm-actions"><button type="button" class="btn primary" id="yrSave">Скачать картинку</button><button type="button" class="btn" id="yrShare" hidden>Поделиться</button></div>
+        </div>
         <form class="panel dy-form" id="dyForm" autocomplete="off">
           <h3>Новая запись</h3>
           <div class="field-row">
@@ -1407,6 +1693,61 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
       <div class="panel" id="dyGroups"></div>
     </div>
     <p class="privacy-note">Отметки и заметки никуда не отправляются и видны только на этом устройстве. <a href="#about-privacy">Подробнее о конфиденциальности</a></p>
+  </div>
+</section>
+
+<!-- STAR MAP -->
+<section class="block" id="skymap">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">В подарок</span>
+      <h2>Звёздная карта на дату</h2>
+      <p>Каким было небо в день рождения, на свадьбе или в любой другой важный момент. Выберите дату и место и скачайте карту, чтобы распечатать или подарить.</p>
+    </div>
+    <div class="sm-grid">
+      <form class="panel sm-form" id="smForm" autocomplete="off">
+        <div class="field-row">
+          <label class="f f-wide" for="smTitle">Подпись
+            <input id="smTitle" type="text" maxlength="60" value="Небо в этот день">
+          </label>
+          <label class="f" for="smDate">Дата
+            <input id="smDate" type="date" min="1800-01-01" max="2100-12-31">
+          </label>
+          <label class="f" for="smTime">Время
+            <input id="smTime" type="time" value="21:00">
+          </label>
+          <label class="f" for="smCity">Город
+            <input id="smCity" type="text" list="smCities" maxlength="60">
+            <datalist id="smCities"></datalist>
+          </label>
+          <label class="f" for="smTz">Часовой пояс
+            <select id="smTz"></select>
+          </label>
+          <label class="f" for="smTheme">Оформление
+            <select id="smTheme">
+              <option value="night">Ночное небо</option>
+              <option value="newyear">Новогодняя</option>
+              <option value="paper">Светлая бумага</option>
+              <option value="black">Чёрно-белое</option>
+            </select>
+          </label>
+        </div>
+        <div class="sm-opts">
+          <label><input type="checkbox" id="smLines" checked>Линии созвездий</label>
+          <label><input type="checkbox" id="smNames" checked>Названия</label>
+        </div>
+        <p class="note" id="smNote">Пояс подбирается по долготе города. Проверьте его: для старых дат он мог быть другим, а час разницы заметно поворачивает небо.</p>
+        <div class="sm-actions">
+          <button type="button" class="btn primary" id="smSave" disabled>Скачать PNG</button>
+          <button type="button" class="btn" id="smShare" hidden>Поделиться</button>
+        </div>
+      </form>
+      <div class="sm-preview">
+        <canvas id="smCanvas" width="2400" height="3000" role="img" aria-label="Звёздная карта"></canvas>
+        <p id="smLoading">Загружаю звёздный каталог…</p>
+      </div>
+    </div>
+    <p class="privacy-note">Дата, город и подпись никуда не отправляются: карта рисуется прямо на этой странице. <a href="#about-privacy">Подробнее о конфиденциальности</a></p>
   </div>
 </section>
 
@@ -1636,6 +1977,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
             <li><b>Сайт не запрашивает вашу геолокацию.</b> Город вы выбираете сами.</li>
             <li><b>Поиск населённого пункта через Claude</b> отправляет в Claude только название, которое вы ввели.</li>
             <li><b>Прогноз облачности</b> запрашивается у сервиса Open-Meteo: ему отправляются только координаты выбранного места, округлённые до сотых градуса (около километра). <b>Орбита МКС</b> загружается с CelesTrak, <b>индекс Kp</b> — с сервера NOAA, в этих запросах ваших данных нет. Загруженные прогнозы сохраняются в браузере, чтобы работать без интернета.</li>
+            <li><b>Дата, город и подпись звёздной карты</b> никуда не отправляются и не сохраняются. Карта рисуется прямо на странице.</li>
             <li><b>Дневник наблюдений</b> хранится только в вашем браузере (localStorage). Мы его не видим. Копию можно сохранить в файл на своём устройстве.</li>
             <li><b>Снимки в галерее</b> загружают участники с аккаунтом Claude. Загруженный файл и подпись видит администратор, а после одобрения — все посетители. Снимок можно удалить по просьбе автора.</li>
             <li>Сайт не использует рекламу, счётчики посещений и сторонние трекеры. Шрифты загружаются с Google Fonts, библиотека расчёта орбит — с cdnjs.</li>
@@ -1671,6 +2013,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
           <li><a href="#mooncal">Лунный календарь</a></li>
           <li><a href="#planet-test">Какая ты планета?</a></li>
           <li><a href="#diary">Дневник наблюдений</a></li>
+          <li><a href="#skymap">Звёздная карта</a></li>
+          <li><a href="#install" data-inst>Установить приложение</a></li>
           <li><a href="#kids">Детям</a></li>
           <li><a href="#calc">Калькуляторы</a></li>
         </ul>
@@ -1702,7 +2046,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>© 2026 «Космос ближе, чем кажется» · версия 2.1 · обновлено 31 октября 2026</span><a href="#main">Наверх <span aria-hidden="true">↑</span></a></div>
+    <div class="foot-bottom"><span>© 2026 «Космос ближе, чем кажется» · версия 2.3 · обновлено 28 декабря 2026</span><a href="#main">Наверх <span aria-hidden="true">↑</span></a></div>
   </div>
 </footer>
 </div>
@@ -2020,6 +2364,7 @@ var SECTIONS=[
   ['mooncal','Лунный календарь','Фазы Луны и тёмные ночи на каждый месяц'],
   ['planet-test','Какая ты планета?','Весёлый тест из шести вопросов'],
   ['diary','Дневник наблюдений','Что вы уже видели на небе, достижения и записи'],
+  ['skymap','Звёздная карта','Небо на любую дату: скачать или подарить'],
   ['kids','Детям','Вес и возраст на других планетах'],
   ['quiz','Викторина','12 вопросов с объяснениями'],
   ['calc','Калькуляторы','Кеплер, космические скорости, Вин, расстояния'],
@@ -2067,7 +2412,8 @@ function setupReveal(){
 
 /* ---------- formatting helpers shared by sections ---------- */
 api.pad=function(n){ return (n<10?'0':'')+n; };
-api.hm=function(d){ return d?d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'—'; };
+var HMF=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'});
+api.hm=function(d){ return d?HMF.format(d):'—'; };
 api.plural=function(n,f){ n=Math.abs(n)%100; var n1=n%10; if(n>10&&n<20) return f[2]; if(n1>1&&n1<5) return f[1]; if(n1===1) return f[0]; return f[2]; };
 var AZ8=['севере','северо-востоке','востоке','юго-востоке','юге','юго-западе','западе','северо-западе'];
 var AZ8n=['север','северо-восток','восток','юго-восток','юг','юго-запад','запад','северо-запад'];
@@ -2088,8 +2434,9 @@ var $ = function(s){return document.querySelector(s);};
 var RAD = Math.PI/180;
 var SYN = 29.530588853;
 var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fmt(n, d){ return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d==null?2:d}).format(n); }
-function fmtFix(n, d){ return new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n); }
+var NF={}, NFX={};
+function fmt(n, d){ d=d==null?2:d; return (NF[d]||(NF[d]=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}))).format(n); }
+function fmtFix(n, d){ return (NFX[d]||(NFX[d]=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(n); }
 function jdOf(date){ return date.getTime()/86400000 + 2440587.5; }
 function dateOf(jd){ return new Date((jd-2440587.5)*86400000); }
 function plural(n, f){ n=Math.abs(n)%100; var n1=n%10; if(n>10&&n<20) return f[2]; if(n1>1&&n1<5) return f[1]; if(n1===1) return f[0]; return f[2]; }
@@ -2193,8 +2540,9 @@ function drawMoon(cv, age, size){
   ctx.strokeStyle='rgba(160,170,210,0.25)'; ctx.lineWidth=1;
   ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI); ctx.stroke();
 }
-function fmtDateTime(d){ return d.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
-function fmtDate(d){ return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}); }
+var FDT=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}), FD=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+function fmtDateTime(d){ return FDT.format(d); }
+function fmtDate(d){ return FD.format(d); }
 
 Site.moon={drawMoon:drawMoon,moonState:moonState,nextPhases:nextPhases,PHASE_NAMES:PHASE_NAMES,dateOf:dateOf};
 
@@ -2283,15 +2631,18 @@ cv.addEventListener('click',function(e){
   hits.forEach(function(h){ var d=Math.hypot(h.x-x,h.y-y); if(d<h.r&&d<bd){bd=d;best=h;} });
   if(best){ showPlanet(best.i); draw(); }
 });
+var sysVis=true, ticking=false;
 function tick(t){
-  if(playing){
+  if(playing&&sysVis){
     if(last) simJD+=speed*Math.min(0.1,(t-last)/1000);
     last=t; draw(); requestAnimationFrame(tick);
-  } else last=0;
+  } else { last=0; ticking=false; }
 }
+function kick(){ if(!ticking&&playing&&sysVis){ ticking=true; last=0; requestAnimationFrame(tick); } }
+if(window.IntersectionObserver) new IntersectionObserver(function(e){ sysVis=e[0].isIntersecting; kick(); }).observe(cv);
 function setPlaying(v){
   playing=v; $('#playBtn').textContent=v?'Пауза':'Запустить';
-  if(v){ last=0; requestAnimationFrame(tick); }
+  if(v) kick();
 }
 $('#playBtn').addEventListener('click',function(){ setPlaying(!playing); });
 $('#speed').addEventListener('change',function(e){ speed=+e.target.value; });
@@ -2641,7 +2992,12 @@ function paintStars(t){
     sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,6.2832); sctx.fill();
   }
 }
-function starLoop(t){ if(getComputedStyle(sc).display!=='none') paintStars(t); requestAnimationFrame(starLoop); }
+var starShown=true, starChk=-1e9, starLast=-1e9;
+function starLoop(t){
+  if(t-starChk>1000){ starChk=t; starShown=getComputedStyle(sc).display!=='none'; }
+  if(starShown&&t-starLast>=66){ starLast=t; paintStars(t); }
+  requestAnimationFrame(starLoop);
+}
 window.addEventListener('resize',makeStars);
 
 /* ---------- Init ---------- */
@@ -2756,6 +3112,7 @@ function dsoTonight(){
   var o=observer(), t=TN.mid, out=[], groups={};
   window.PL.dso.forEach(function(d){
     var isM=/^M\d/.test(d.id);
+    if(/тёмн/.test(d.t)) return;
     if(!(isM&&d.mag<=8.6)&&!(d.ru&&d.mag<=6.5)) return;
     var h=hzRaDec(d.ra/15,d.dec,t,o); if(h.alt<28) return;
     out.push({d:d,alt:h.alt,az:h.az,score:h.alt/90-d.mag*0.09+(d.ru?0.12:0)});
@@ -3088,7 +3445,12 @@ var ready=false;
 var sT,cT,sP,cP,F,Rr,U,E2C=[[1,0,0],[0,1,0],[0,0,1]];
 
 /* ---------- catalogue ---------- */
-var NS=0, SV=null, SMAG=null, SCOL=null, SBV=null, SCON=null, NAMES={}, NAMED=[], CONS=[], CSEG=[], DSO=[], IMG=[], CITIES=[], GEN={};
+var NS=0, SV=null, SMAG=null, SCOL=null, SBV=null, SCON=null, NAMES={}, NAMED=[], CONS=[], CSEG=[], CSEGC=[], DSO=[], IMG=[], CITIES=[], GEN={};
+/* 2.3: light pollution (Bortle scale, naked-eye limiting magnitude), instrument field of view, constellation trainer */
+var BORTLE_LIM=[0,7.6,7.1,6.6,6.3,5.8,5.3,4.8,4.3,3.9];
+var LP={b:+(load('pl.bortle')||4)}; if(!(LP.b>=1&&LP.b<=9)) LP.b=4;
+var INST=null;
+var TR={on:false,t:-1,score:0,streak:0,best:+(load('pl.trBest')||0),hl:null,recent:[],hint:false};
 function eqVec(raDeg,decDeg){ var a=raDeg*D2R,d=decDeg*D2R,c=Math.cos(d); return [c*Math.cos(a),c*Math.sin(a),Math.sin(d)]; }
 function bvRGB(bv){
   bv=clamp(bv,-0.4,2.0);
@@ -3128,7 +3490,7 @@ function loadCatalogue(){
       GEN[c.id]=c.gen;
       var con={kind:'cons',id:c.id,nom:c.ru,gen:c.gen,rank:c.rank,v:eqVec(c.lab[0],c.lab[1])};
       CONS.push(con);
-      c.l.forEach(function(seg){ for(var k=0;k<seg.length-1;k++) CSEG.push([eqVec(seg[k][0],seg[k][1]),eqVec(seg[k+1][0],seg[k+1][1])]); });
+      c.l.forEach(function(seg){ for(var k=0;k<seg.length-1;k++){ CSEG.push([eqVec(seg[k][0],seg[k][1]),eqVec(seg[k+1][0],seg[k+1][1])]); CSEGC.push(CONS.length-1); } });
     });
     cat.names.forEach(function(n){ NAMES[n[0]]=[n[1],n[2],n[3],n[4]]; if(n[1]) NAMED.push(n[0]); });
     NAMED.sort(function(a,b){ return SMAG[a]-SMAG[b]; });
@@ -3580,12 +3942,14 @@ function render(){
   if(Math.abs(simMs-bodiesAt)>20000||bodiesLoc!==lk){ computeBodies(); bodiesAt=simMs; bodiesLoc=lk; if(selected&&selected.kind==='body'){ var ns=bodies.filter(function(x){return x.id===selected.id;})[0]; if(ns) selected=ns; } if(selected&&selected.kind==='moon'){ var nm=moons.filter(function(x){return x.name===selected.name;})[0]; if(nm) selected=nm; } }
   var sunE=sunEq(jd), sunH=toH(sunE), sunAlt=Math.asin(sunH[2])/D2R;
   var night=clamp((-sunAlt-6)/12,0,1);                 /* 0 at -6°, 1 at -18° */
-  var limNight=clamp(6.3+2.4*Math.log(95/view.fov)/Math.LN10,5.6,8.2);
+  var lpBase=BORTLE_LIM[LP.b], limNight=clamp(lpBase+2.4*Math.log(95/view.fov)/Math.LN10,lpBase-0.7,8.2);
   var lim= sunAlt>0 ? -1.2 : sunAlt>-6 ? lerp(1.6,-1.2,(sunAlt+6)/6) : sunAlt>-12 ? lerp(3.8,1.6,(sunAlt+12)/6) : sunAlt>-18 ? lerp(limNight,3.8,(sunAlt+18)/6) : limNight;
   var zf=clamp(Math.pow(100/view.fov,0.22),0.85,2.0);
   var rgb=skyRGB(sunAlt);
+  if(LP.b>4&&night>0){ var gw=Math.pow((LP.b-4)/5,1.3)*night; rgb=[Math.round(rgb[0]+52*gw),Math.round(rgb[1]+40*gw),Math.round(rgb[2]+34*gw)]; }
+  var mwK=LP.b<=3?1:LP.b>=7?0:(7-LP.b)/4;
   hits=[];
-  if(gl) drawGL(rgb,0.9*night,ready?lim:-99,zf);
+  if(gl) drawGL(rgb,0.9*night*mwK,ready?lim:-99,zf);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   if(!gl){ ctx.fillStyle='rgb('+rgb.join(',')+')'; ctx.fillRect(0,0,W,H); if(ready) draw2DStars(lim,zf); }
@@ -3598,7 +3962,7 @@ function render(){
     for(var az=0;az<360;az+=30){ var pts=[]; for(var al=0;al<=88;al+=2) pts.push(proj(hVec(az,al))); polyline(pts); }
   }
   if(opt.lines&&ready){
-    ctx.strokeStyle=sunAlt<-6?'rgba(100,140,230,0.42)':'rgba(100,140,230,0.22)'; ctx.lineWidth=1;
+    ctx.strokeStyle=TR.on?'rgba(140,175,245,0.7)':sunAlt<-6?'rgba(100,140,230,0.42)':'rgba(100,140,230,0.22)'; ctx.lineWidth=TR.on?1.4:1;
     ctx.beginPath();
     for(var i=0;i<CSEG.length;i++){
       var a=projEq(CSEG[i][0]), b=projEq(CSEG[i][1]);
@@ -3608,6 +3972,11 @@ function render(){
       ctx.moveTo(a[0]+ux*gp,a[1]+uy*gp); ctx.lineTo(b[0]-ux*gp,b[1]-uy*gp);
     }
     ctx.stroke();
+  }
+  if(TR.on&&TR.hl&&TR.hl.until>Date.now()&&ready){
+    ctx.strokeStyle=TR.hl.col; ctx.lineWidth=3; ctx.beginPath();
+    for(var hi=0;hi<CSEG.length;hi++){ if(CSEGC[hi]!==TR.hl.c) continue; var ha=projEq(CSEG[hi][0]), hb=projEq(CSEG[hi][1]); if(!ha||!hb) continue; ctx.moveTo(ha[0],ha[1]); ctx.lineTo(hb[0],hb[1]); }
+    ctx.stroke(); force=true;
   }
   /* satellite pass requested from the ISS block: path, minute ticks, position at the simulated time */
   if(track&&Math.abs(simMs-track.t)<40*60000){
@@ -3625,7 +3994,7 @@ function render(){
     if(onScreen(now2)){ ctx.beginPath(); ctx.arc(now2[0],now2[1],6,0,6.2832); ctx.fillStyle='#fff6dc'; ctx.fill(); qLabel(track.label,now2[0],now2[1],10,{size:13,weight:600,col:'#f1c56f',pri:60}); }
   }
   /* deep-sky markers */
-  if(opt.dso&&ready&&sunAlt<-8){
+  if(opt.dso&&ready&&sunAlt<-8&&!TR.on){
     var dlim=view.fov>100?6:view.fov>50?7.5:view.fov>20?9.5:view.fov>8?11.5:14;
     ctx.font='500 11px "JetBrains Mono", ui-monospace, monospace'; ctx.textBaseline='middle'; ctx.textAlign='left';
     var shown=0;
@@ -3645,7 +4014,7 @@ function render(){
     }
   }
   /* star labels */
-  if(opt.names&&ready){
+  if(opt.names&&ready&&!TR.on){
     ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font='400 12px "Golos Text", system-ui, sans-serif';
     var nameLim=view.fov>120?1.4:view.fov>60?2.6:view.fov>25?3.8:5.5;
     for(var q=0;q<NAMED.length;q++){
@@ -3671,6 +4040,7 @@ function render(){
     if(onScreen(sp)){ var rr=selected.kind==='body'&&selected._px?Math.max(14,selected._px/2+6):13; ctx.strokeStyle='#f1c56f'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(sp[0],sp[1],rr,0,6.2832); ctx.stroke(); }
     updateInfo(toH(selected.v));
   }
+  if(INST) drawInst();
   updateHud(sunAlt);
   lastDrawSim=simMs; force=false;
 }
@@ -3916,7 +4286,8 @@ function updateInfo(h){
   }
   else if(o.kind==='moon'){ title=o.name; sub='Спутник '+GENP[o.parent.id]; desc=o.desc||''; }
   else { title=o.name; sub=o.id==='Sun'?'Звезда':o.id==='Moon'?'Спутник Земли':'Планета'; }
-  rows.push(['Звёздная величина',fmtMag(o.mag)]);
+  rows.push(['Звёздная величина',o.kind==='dso'&&/тёмн/.test(o.t||'')?'не светится, видна на фоне звёзд':o.kind==='dso'&&o.mag>=90?'не измерена':fmtMag(o.mag)]);
+  var dly=distLy(o); if(dly) rows.push(['Расстояние',window.Site.fmtLy(dly)]);
   if(o.kind==='dso'&&o.dim) rows.push(['Угловой размер',String(o.dim).replace('x','×')+'′']);
   rows.push(['Высота',fmtDeg(aa[0])+(aa[0]<0?' (под горизонтом)':'')]);
   rows.push(['Азимут',fmtDeg(aa[1])+' · '+AZN[Math.round(aa[1]/22.5)%16]]);
@@ -3927,11 +4298,12 @@ function updateInfo(h){
     rows.push(['Расстояние до '+GENP[o.parent.id],Math.round(o.offKm).toLocaleString('ru-RU')+' км']);
     extra='<p class="pl-credit">'+(o.mesh?'Модель формы по снимкам космических аппаратов. ':'Карта поверхности по снимкам космических аппаратов. ')+(o.approx?'Место спутника на орбите приблизительное.':'Положение по теории L1 (IMCCE).')+'</p>';
   }
-  if(o.kind==='body'&&o.dist) rows.push(['Расстояние',o.id==='Moon'?Math.round(o.dist*149597870.7).toLocaleString('ru-RU')+' км':o.dist.toFixed(3).replace('.',',')+' ае']);
+  if(o.kind==='body'&&o.dist) rows.push(['Свет идёт до нас',window.Site.fmtLight(o.dist*499.004784)]);
+  if(o.kind==='body'&&o.dist) rows.push(['Расстояние',o.id==='Moon'?Math.round(o.dist*149597870.7).toLocaleString('ru-RU')+' км':o.dist.toFixed(3).replace('.',',')+' ае · '+window.Site.fmtKm(o.dist*149597870.7)]);
   if(o.kind==='body'&&o.illum!=null) rows.push(['Освещено',Math.round(o.illum*100)+' %']);
   if(o.kind==='body'&&o.R){ var asec=2*o.R/(o.dist*149597870.7)/D2R*3600; rows.push(['Видимый диаметр',asec>120?(asec/60).toFixed(1).replace('.',',')+'′':asec.toFixed(1).replace('.',',')+'″']); }
   var has3d=(o.kind==='body'||o.kind==='moon')&&o.tex&&P3;
-  var html='<div class="pl-info-head"><div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div><button type="button" class="pl-x" id="plInfoClose" aria-label="Закрыть">×</button></div>'+
+  var html='<div class="pl-info-head"><div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div><span class="pl-head-btns"><button type="button" class="pl-x pl-share" id="plInfoShare" aria-label="Поделиться ссылкой" title="Поделиться ссылкой"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7.5h14V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="pl-x" id="plInfoClose" aria-label="Закрыть">×</button></span></div>'+
     (has3d?'<canvas class="pl-3d" id="pl3d" width="360" height="360" aria-label="Трёхмерная модель, тяните, чтобы повернуть"></canvas>':'')+media+
     (desc?'<p class="pl-desc">'+esc(desc)+'</p>':'')+
     '<dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('')+'</dl>'+extra;
@@ -3941,6 +4313,7 @@ function updateInfo(h){
   if(structural){
     box.innerHTML=html; box.dataset.obj=objKey+(SCON?'c':''); cardSpin=0; cardTilt=0; box.scrollTop=0;
     $('#plInfoClose').addEventListener('click',function(){ selected=null; box.hidden=true; box.dataset.obj=''; infoKey=''; card3d=null; force=true; });
+    $('#plInfoShare').addEventListener('click',function(){ window.Site.share('sky-'+shareToken(o,title),title,'Посмотрите на небе: '+title); });
     card3d=has3d?$('#pl3d'):null; if(card3d) bindCard(card3d);
     var fv=$('#plView'); if(fv){ var fov=o.kind==='dso'?clamp((parseFloat(o.dim)||10)/60*4,1.2,12):5; renderField(fv,o.v,fov,o.kind==='dso'?{r:(parseFloat(o.dim)||6)/120}:null); }
   } else {
@@ -4001,7 +4374,7 @@ function pick(x,y){
   if(best) return best;
   if(!ready) return null;
   setFrame(); var bi=-1; bd=1e9;
-  var limit=clamp(6.3+2.4*Math.log(95/view.fov)/Math.LN10,5.6,8.2);
+  var lpB=BORTLE_LIM[LP.b], limit=clamp(lpB+2.4*Math.log(95/view.fov)/Math.LN10,lpB-0.7,8.2);
   for(var i=0;i<NS;i++){
     if(SMAG[i]>limit) break;
     var p=projEq([SV[i*3],SV[i*3+1],SV[i*3+2]]); if(!p) continue;
@@ -4032,11 +4405,13 @@ cv.addEventListener('pointermove',function(e){
   if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5) drag.moved=true;
   var k=view.fov/W;
   view.az=((view.az-dx*k)%360+360)%360; view.alt=clamp(view.alt+dy*k,-85,89.5); force=true;
+  if(motion.on) motion.user-=dx*k;
 });
 function endPtr(e){
   var wasClick=drag&&!drag.moved&&Object.keys(ptrs).length===1;
   delete ptrs[e.pointerId]; if(Object.keys(ptrs).length<2) pinch=null;
-  if(wasClick){
+  if(wasClick&&TR.on){ var tb=cv.getBoundingClientRect(); trainerTap(e.clientX-tb.left,e.clientY-tb.top); }
+  else if(wasClick){
     var b=cv.getBoundingClientRect(), o=pick(e.clientX-b.left,e.clientY-b.top);
     if(o){ selected=o; } else { selected=null; $('#plInfo').hidden=true; $('#plInfo').dataset.obj=''; infoKey=''; card3d=null; }
     force=true;
@@ -4064,7 +4439,57 @@ $('#plZoomOut').addEventListener('click',function(){ setFov(view.fov*1.6); });
 $('#plFull').addEventListener('click',function(){
   try{ if(document.fullscreenElement) document.exitFullscreen(); else if(wrap.requestFullscreen) wrap.requestFullscreen().catch(function(){ $('#plFull').hidden=true; }); else $('#plFull').hidden=true; }catch(e){ $('#plFull').hidden=true; }
 });
-$$('.pl-dir').forEach(function(b){ b.addEventListener('click',function(){ view.az=+b.dataset.az; view.alt=+b.dataset.alt; if(+b.dataset.alt>80) view.fov=Math.max(view.fov,150); force=true; }); });
+/* ---------- point the phone at the sky: the view follows the direction out of the back of the phone ---------- */
+var motion={on:false,got:false,abs:false,warned:false,user:0,north:0,az:null,alt:0,lock:null,timer:0};
+var motionBtn=$('#plMotion');
+function wrap180(a){ return ((a%360)+540)%360-180; }
+function onOrient(e){
+  if(!motion.on||e.alpha==null||e.beta==null||e.gamma==null) return;
+  var ios=typeof e.webkitCompassHeading==='number';
+  if(!ios){
+    if(e.type==='deviceorientationabsolute'||e.absolute) motion.abs=true;
+    else if(motion.abs) return;
+  }
+  motion.got=true;
+  var a=e.alpha*D2R, b=e.beta*D2R, g=e.gamma*D2R, sA=Math.sin(a), cA=Math.cos(a), sB=Math.sin(b), cB=Math.cos(b), sG=Math.sin(g), cG=Math.cos(g);
+  var east=-(cA*sG+sA*sB*cG), north=-(sA*sG-cA*sB*cG), up=-cB*cG;
+  var alt=Math.asin(clamp(up,-1,1))/D2R, az=Math.atan2(east,north)/D2R;
+  /* iOS gives alpha from an arbitrary start, so its compass heading sets the north, away from the poles of the view where it is unreliable */
+  if(ios&&Math.abs(alt)<60&&e.webkitCompassAccuracy!==-1){
+    var diff=wrap180(e.webkitCompassHeading-az-motion.north);
+    motion.north+=motion.az===null?diff:diff*0.02;
+  }
+  if(!ios&&!motion.abs&&!motion.warned){ motion.warned=true; window.Site.toast('Компас недоступен. Поправьте направление, потянув небо пальцем'); }
+  az+=motion.north+motion.user;
+  if(motion.az===null){ motion.az=az; motion.alt=alt; }
+  else { motion.az+=wrap180(az-motion.az)*0.25; motion.alt+=(alt-motion.alt)*0.25; }
+  view.az=((motion.az%360)+360)%360; view.alt=clamp(motion.alt,-85,89.5); force=true;
+}
+function motionStop(){
+  if(!motion.on) return;
+  motion.on=false; clearTimeout(motion.timer);
+  window.removeEventListener('deviceorientationabsolute',onOrient); window.removeEventListener('deviceorientation',onOrient);
+  motionBtn.setAttribute('aria-pressed','false');
+  if(motion.lock){ try{ motion.lock.release(); }catch(e){} motion.lock=null; }
+}
+function motionStart(){
+  motion.on=true; motion.got=motion.abs=motion.warned=false; motion.user=motion.north=0; motion.az=null;
+  window.addEventListener('deviceorientationabsolute',onOrient); window.addEventListener('deviceorientation',onOrient);
+  motionBtn.setAttribute('aria-pressed','true');
+  if(view.fov>90) setFov(70);
+  if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ motion.lock=l; }).catch(function(){});
+  motion.timer=setTimeout(function(){ if(!motion.got){ motionStop(); window.Site.toast('Датчики телефона недоступны в этом браузере'); } },2000);
+}
+if(navigator.maxTouchPoints>0&&window.DeviceOrientationEvent){
+  motionBtn.hidden=false;
+  motionBtn.addEventListener('click',function(){
+    if(motion.on){ motionStop(); return; }
+    var P=window.DeviceOrientationEvent;
+    if(P.requestPermission) P.requestPermission().then(function(s){ if(s==='granted') motionStart(); else window.Site.toast('Разрешите доступ к датчикам движения в настройках браузера'); }).catch(function(){ window.Site.toast('Не удалось включить датчики телефона'); });
+    else motionStart();
+  });
+}
+$$('.pl-dir').forEach(function(b){ b.addEventListener('click',function(){ motionStop(); view.az=+b.dataset.az; view.alt=+b.dataset.alt; if(+b.dataset.alt>80) view.fov=Math.max(view.fov,150); force=true; }); });
 $$('.pl-toggle input').forEach(function(inp){ inp.checked=opt[inp.dataset.opt]; inp.addEventListener('change',function(){ opt[inp.dataset.opt]=inp.checked; window.Site.store('pl.opt',JSON.stringify(opt)); force=true; }); });
 
 /* ---------- time ---------- */
@@ -4176,6 +4601,37 @@ $('#plHelp').addEventListener('click',function(){ tour.hidden?openTour():closeTo
 tour.addEventListener('keydown',function(e){ if(e.key==='Escape') closeTour(); });
 if(window.Site.load('pl.tour')!=='1'){ tour.hidden=false; }
 
+/* 2.2: real distances. Stars: AT-HYG v3.2 (Gaia DR3, for the brightest stars Hipparcos), stored as log-scaled 16-bit light years.
+   Nebulae, clusters and galaxies: Stellarium DSO catalogue 3.23 and published values for a few named nebulae. */
+var SDIST=null, DDIST=null;
+document.addEventListener('pl:ready',function(){ setTimeout(loadDist,300); });
+function loadDist(){
+fetch('sky/stardist.txt').then(function(r){ return r.ok?r.text():null; }).then(function(t){
+  if(!t) return; var bin=atob(t.trim()), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  SDIST=new Uint16Array(u.buffer); infoKey=''; force=true;
+}).catch(function(){});
+fetch('sky/dsodist.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){
+  if(!j) return; DDIST=j.d||{};
+  /* integrated magnitudes checked against the Stellarium catalogue (SEDS values where they disagree) */
+  var fx=j.m||{}, apply=function(){ DSO.forEach(function(d){ if(fx[d.id]!=null) d.mag=fx[d.id]; }); };
+  if(DSO.length) apply(); else document.addEventListener('pl:ready',apply);
+  infoKey=''; force=true;
+}).catch(function(){});
+}
+function distLy(o){
+  if(o.kind==='star'&&SDIST&&o.idx!=null){ var v=SDIST[o.idx]; return v?Math.pow(10,(v-1)/65534*6):0; }
+  if(o.kind==='dso'&&DDIST&&DDIST[o.id]) return DDIST[o.id][0];
+  return 0;
+}
+
+/* 2.2: a link that opens the planetarium on an object; names that the search knows, coordinates for the rest */
+function shareToken(o,title){
+  if(o.kind==='dso'&&o.id) return o.id.replace(' ','');
+  if(o.kind==='body'||o.kind==='moon'||(o.kind==='star'&&o.name)) return title;
+  var v=o.v, ra=Math.atan2(v[1],v[0])/D2R; if(ra<0) ra+=360;
+  return '@'+ra.toFixed(2)+','+(Math.asin(clamp(v[2],-1,1))/D2R).toFixed(2)+','+title;
+}
+
 /* ---------- public API for other sections ---------- */
 function showTarget(t){
   if(t.time){ simMs=+t.time; syncInput(); }
@@ -4193,7 +4649,7 @@ function showTrack(t){
   view.az=top.az; view.alt=clamp(top.alt*0.6,10,70); view.fov=110; selected=null; $('#plInfo').hidden=true;
   $('#plMsg').textContent='Пролёт: '+t.label+'. Жёлтая линия показывает путь по небу, точки отмечают каждую минуту. Запустите время, чтобы увидеть движение.'; force=true;
 }
-window.PL={show:function(t){ track=null; if(ready) showTarget(t); else { var iv=setInterval(function(){ if(ready){ clearInterval(iv); showTarget(t); } },200); } },
+window.PL={view:view,trainer:trainer,show:function(t){ if(TR.on) trainer(false); motionStop(); track=null; if(ready) showTarget(t); else { var iv=setInterval(function(){ if(ready){ clearInterval(iv); showTarget(t); } },200); } },
   track:function(t){ if(ready) showTrack(t); else { var iv=setInterval(function(){ if(ready){ clearInterval(iv); showTrack(t); } },200); } },dso:null};
 function onReadyAPI(){
   window.PL.dso=DSO;
@@ -4207,6 +4663,114 @@ function onReadyAPI(){
   window.Site.addSearch(items);
   document.dispatchEvent(new Event('pl:ready'));
 }
+
+/* ---------- 2.3: instrument field of view ---------- */
+function angPx(deg){ return 2*Math.tan(deg/4*D2R)*S; }
+function drawInst(){
+  var w=angPx(INST.w), h=INST.h?angPx(INST.h):w;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0,0,W,H);
+  if(INST.h) ctx.rect(cx+w,cy-h,-2*w,2*h); else ctx.arc(cx,cy,w,0,6.2832,true);
+  ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fill('evenodd');
+  ctx.beginPath(); if(INST.h) ctx.rect(cx-w,cy-h,2*w,2*h); else ctx.arc(cx,cy,w,0,6.2832);
+  ctx.strokeStyle='rgba(241,197,111,0.95)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.font='500 12px "JetBrains Mono", ui-monospace, monospace'; ctx.fillStyle='rgba(241,197,111,0.95)'; ctx.textAlign='center'; ctx.textBaseline='top';
+  var ty=Math.min(H-40,cy+h+8); ctx.fillText(INST.name+' · '+String(INST.w).replace('.',',')+'°'+(INST.h?'×'+String(INST.h).replace('.',',')+'°':''),cx,ty);
+  ctx.restore();
+}
+
+/* ---------- 2.3: constellation trainer ---------- */
+function fromH(h){ var y1=h[0], x1=cP*h[2]-sP*h[1], z1=sP*h[2]+cP*h[1]; return [x1*cT-y1*sT, x1*sT+y1*cT, z1]; }
+function screenEq(x,y){
+  setFrame(); x-=cx; y=cy-y;
+  var p=[x/S,y/S], r2=p[0]*p[0]+p[1]*p[1], den=4+r2, a=(4-r2)/den, bb=4*p[0]/den, cc=4*p[1]/den;
+  var h=[a*F[0]+bb*Rr[0]+cc*U[0], a*F[1]+bb*Rr[1]+cc*U[1], a*F[2]+bb*Rr[2]+cc*U[2]];
+  return fromH(h);
+}
+function segDist(p,a,b){
+  var ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], ap=[p[0]-a[0],p[1]-a[1],p[2]-a[2]], L=dot(ab,ab)||1e-9, t=clamp(dot(ap,ab)/L,0,1);
+  return Math.hypot(ap[0]-ab[0]*t,ap[1]-ab[1]*t,ap[2]-ab[2]*t);
+}
+function consAt(v){
+  var best=-1, bd=1e9;
+  for(var i=0;i<CSEG.length;i++){ var d=segDist(v,CSEG[i][0],CSEG[i][1]); if(d<bd){ bd=d; best=CSEGC[i]; } }
+  return bd<0.2?best:-1;
+}
+function trLevel(){ return TR.score<5?1:TR.score<12?2:9; }
+function trNext(){
+  setFrame();
+  var lvl=trLevel(), pool=[];
+  CONS.forEach(function(c,i){ if(c.rank<=lvl&&toH(c.v)[2]>0.26&&TR.recent.indexOf(i)<0&&CSEGC.indexOf(i)>=0) pool.push(i); });
+  if(!pool.length) CONS.forEach(function(c,i){ if(toH(c.v)[2]>0.26&&CSEGC.indexOf(i)>=0&&i!==TR.t) pool.push(i); });
+  if(!pool.length){ trUI('Над горизонтом сейчас нет созвездий для тренировки.'); return; }
+  TR.t=pool[Math.floor(Math.random()*pool.length)]; TR.recent.push(TR.t); if(TR.recent.length>6) TR.recent.shift();
+  TR.hint=false; TR.hl=null; trUI(''); force=true;
+}
+function trUI(msg){
+  var c=CONS[TR.t];
+  $('#plQuizN').textContent='Тренажёр созвездий · очки '+TR.score+' · серия '+TR.streak+(TR.best?' · рекорд '+TR.best:'');
+  $('#plQuizName').textContent=c?'Найдите созвездие: '+c.nom:'Тренажёр созвездий';
+  $('#plQuizNote').textContent=msg||'Нажмите на линии этого созвездия на небе.';
+}
+function trainerTap(x,y){
+  if(TR.t<0||!ready) return;
+  var c=consAt(screenEq(x,y));
+  if(c===TR.t){
+    if(!TR.hint){ TR.score++; TR.streak++; if(TR.streak>TR.best){ TR.best=TR.streak; store('pl.trBest',String(TR.best)); } }
+    TR.hl={c:c,col:'rgba(120,230,160,0.95)',until:Date.now()+1300}; trUI('Верно! '+(TR.hint?'С подсказкой очко не засчитано.':'Это '+CONS[c].nom+'.'));
+    force=true; setTimeout(function(){ if(TR.on) trNext(); },1300);
+  } else if(c>=0){
+    TR.streak=0; TR.hl={c:c,col:'rgba(240,120,110,0.95)',until:Date.now()+1200}; trUI('Это '+CONS[c].nom+'. Попробуйте ещё раз.'); force=true;
+  } else trUI('Здесь нет линий созвездий. Нажмите ближе к линиям.');
+}
+function trainer(on){
+  TR.on=!!on; $('#plQuiz').hidden=!TR.on; wrap.classList.toggle('quiz-on',TR.on);
+  if(TR.on){ selected=null; $('#plInfo').hidden=true; infoKey=''; card3d=null; if(!opt.lines){ opt.lines=true; var lc=document.querySelector('[data-opt="lines"]'); if(lc) lc.checked=true; } if(view.fov<60) setFov(90); TR.score=0; TR.streak=0; TR.recent=[]; trNext(); }
+  force=true;
+}
+$('#plQuizHint').addEventListener('click',function(){
+  if(TR.t<0) return; var c=CONS[TR.t], aa=altAz(toH(c.v));
+  view.az=aa[1]; view.alt=clamp(aa[0],-10,80); TR.hint=true;
+  TR.hl={c:TR.t,col:'rgba(241,197,111,0.95)',until:Date.now()+2000}; trUI('Вот оно. За этот раунд очко не засчитывается.'); force=true;
+});
+$('#plQuizSkip').addEventListener('click',function(){ TR.streak=0; trNext(); });
+$('#plQuizX').addEventListener('click',function(){ trainer(false); });
+
+/* ---------- 2.3: light pollution and instrument controls ---------- */
+var INSTS={eye:null,
+  b7:{name:'Бинокль 7×50',w:7.1},
+  b10:{name:'Бинокль 10×50',w:6.5},
+  b15:{name:'Бинокль 15×70',w:4.4},
+  s30:{name:'Seestar S30',w:2.4,h:1.35},
+  s50:{name:'Seestar S50',w:1.29,h:0.73},
+  t70:{name:'Телескоп 70/700 + окуляр 25 мм',w:1.8},
+  t130:{name:'Телескоп 130/900 + окуляр 25 мм',w:1.4},
+  t200:{name:'Телескоп 200/1200 + окуляр 25 мм',w:1.0}};
+var LPNAME=['','идеально тёмное небо','настоящее тёмное небо','деревня, далеко от городов','загородное небо','пригород','светлый пригород','окраина города','город','центр большого города'];
+function bortleFor(pop){ return !pop?3:pop>=1000000?9:pop>=300000?8:pop>=100000?7:pop>=30000?6:pop>=10000?5:4; }
+function starsVisible(b){ var lim=BORTLE_LIM[b], n=0; if(!SMAG) return 0; for(var i=0;i<NS;i++){ if(SMAG[i]>lim) break; n++; } return Math.round(n*0.42/10)*10; }
+function myCity(){ var nm=(loc.name||'').toLowerCase(); for(var i=0;i<CITIES.length;i++){ if(String(CITIES[i][0]).toLowerCase()===nm) return CITIES[i]; } return null; }
+function lpText(){
+  var b=LP.b, html='<b>'+b+' по шкале Бортля</b> — '+LPNAME[b]+'. ';
+  if(ready) html+='Видно примерно <b>'+starsVisible(b).toLocaleString('ru-RU')+'</b> звёзд над горизонтом. ';
+  var c=myCity();
+  if(c&&c[4]){ var mb=bortleFor(c[4]); html+='<br>В вашем месте ('+esc(c[0])+') небо примерно '+(mb>=9?'9':mb+'–'+(mb+1))+' по Бортлю.';
+    if(mb>=7&&ready) html+=' Отъедьте на 40–60 км от города — звёзд станет в '+Math.max(2,Math.round(starsVisible(3)/Math.max(1,starsVisible(mb))))+' раз больше.'; }
+  $('#plLpTxt').innerHTML=html;
+}
+function setLP(b){ LP.b=clamp(Math.round(b),1,9); store('pl.bortle',String(LP.b)); $('#plLp').value=LP.b; lpText(); force=true; }
+$('#plLp').value=LP.b;
+$('#plLp').addEventListener('input',function(){ setLP(+this.value); });
+$('#plLpMine').addEventListener('click',function(){ var c=myCity(); setLP(c&&c[4]?bortleFor(c[4]):3); if(!(c&&c[4])) $('#plLpTxt').insertAdjacentHTML('beforeend','<br>Размер вашего населённого пункта неизвестен, показано небо деревни.'); });
+$('#plInst').addEventListener('change',function(){
+  INST=INSTS[this.value]||null;
+  if(INST){ setFov(Math.max(INST.w*3.2,2.5)); $('#plInstTxt').textContent='Круг в центре — поле зрения прибора. Наведите его на объект, чтобы понять, как он поместится.'; }
+  else $('#plInstTxt').textContent='';
+  force=true;
+});
+document.addEventListener('pl:ready',lpText);
+window.Site.onLoc(function(){ setTimeout(lpText,50); });
+lpText();
 
 /* ---------- boot ---------- */
 syncInput();
@@ -4288,7 +4852,8 @@ function renderWx(d,meta){
     r.ok=r.sun<-12&&r.c<=30;
     if(r.ok){ if(!run) run={a:r.t,b:r.t+HOUR,moon:0}; run.b=r.t+HOUR; run.moon=Math.max(run.moon,r.moon); if(!best||run.b-run.a>best.b-best.a) best=run; } else run=null;
   });
-  WXN={avg:avg,best:best,old:!!meta.old};
+  var sc=nightScore(rows,dark,avg);
+  WXN={avg:avg,best:best,old:!!meta.old,score:sc};
   var sum='<b>Ночью '+cloudWord(avg)+', облачность около '+avg+' %.</b> '+
     (best?'Хорошие условия '+(best.b-best.a>=2*HOUR?'с '+hm(best.a)+' до '+hm(best.b):'около '+hm(best.a))+'.'+(best.moon>0.5?' Правда, на небе будет яркая Луна: слабые туманности видны хуже.':''):'Окон чистого тёмного неба не ожидается.');
   var strip=rows.map(function(r){
@@ -4296,16 +4861,29 @@ function renderWx(d,meta){
     var lbl=hm(r.t)+': облачность '+r.c+' % (нижняя '+r.lo+', средняя '+r.mid+', верхняя '+r.hi+')'+(r.moon?', Луна над горизонтом':'')+(r.ok?', хорошее время для наблюдений':'');
     return '<div class="wx-h" title="'+esc(lbl)+'" role="listitem" aria-label="'+esc(lbl)+'"><span>'+hm(r.t).slice(0,2)+'</span><div class="wx-c'+(r.ok?' ok':'')+'"><i style="opacity:'+(0.12+0.88*r.c/100).toFixed(2)+'"></i><em>'+r.c+'</em></div><div class="wx-d" style="background:'+dc+'"></div><div class="wx-m" aria-hidden="true">'+(r.moon?'<span style="opacity:'+(0.35+0.65*r.moon).toFixed(2)+'">☾</span>':'')+'</div></div>';
   }).join('');
-  $('#wxBody').innerHTML='<p class="cond-sum">'+sum+'</p><div class="wx-strip" role="list" aria-label="Облачность по часам">'+strip+'</div>'+
+  $('#wxBody').innerHTML=scoreHtml(sc)+'<p class="cond-sum">'+sum+'</p><div class="wx-strip" role="list" aria-label="Облачность по часам">'+strip+'</div>'+
     '<div class="wx-legend"><span><i style="background:#b9c1d6"></i>облака, % неба</span><span><i style="background:#0b1030;border:1px solid var(--line)"></i>темнота неба</span><span>☾ Луна над горизонтом</span><span><i style="box-shadow:inset 0 0 0 2px var(--good)"></i>хорошее время</span></div>'+
     (meta.old?'<p class="note">Сохранённый прогноз от '+whenSaved(meta.t)+'.</p>':'<p class="note">Прогноз для точки '+esc(S.locLabel())+', обновлён '+whenSaved(meta.t)+'. Время местное по вашему устройству.</p>');
   renderHeroWx();
+}
+/* 2.2: one number for the night: clouds, moonlight and how dark it gets */
+function nightScore(rows,dark,avg){
+  var moon=dark.reduce(function(s,r){ return s+r.moon; },0)/dark.length, astro=rows.some(function(r){ return r.sun<-18; });
+  var v=10*(1-avg/100)-3*moon-(astro?0:1.5);
+  return {v:Math.max(1,Math.min(10,Math.round(v))),moon:moon,astro:astro,avg:avg};
+}
+function scoreWord(v){ return v>=9?'отличная ночь':v>=7?'хорошая ночь':v>=5?'средняя ночь':v>=3?'плохая ночь':'наблюдать не получится'; }
+function scoreHtml(sc){
+  var q=sc.v>=7?'good':sc.v>=5?'mid':'bad', why=['облака '+sc.avg+' %'];
+  why.push(sc.moon>0.5?'яркая Луна мешает':sc.moon>0.15?'Луна немного мешает':'Луна не мешает');
+  if(!sc.astro) why.push('полной темноты не будет');
+  return '<div class="ns"><b class="ns-num '+q+'" aria-hidden="true">'+sc.v+'</b><p><b>'+sc.v+' из 10: '+scoreWord(sc.v)+'</b><small>'+why.join(' · ')+'</small></p></div>';
 }
 function renderHeroWx(){
   var el=$('#skyWx');
   if(!WXN){ el.hidden=true; return; }
   var b=WXN.best;
-  el.innerHTML='<span class="q '+cloudQ(WXN.avg)+'"></span><span><b>Облачность ночью: '+WXN.avg+' %</b> · '+(b?'хорошие условия '+(b.b-b.a>=2*HOUR?'с '+hm(b.a)+' до '+hm(b.b):'около '+hm(b.a)):'наблюдать будет трудно')+(WXN.old?' (сохранённый прогноз)':'')+'</span>';
+  el.innerHTML='<span class="q '+cloudQ(WXN.avg)+'"></span><span><b>Ночь: '+WXN.score.v+'/10 · облачность '+WXN.avg+' %</b> · '+(b?'хорошие условия '+(b.b-b.a>=2*HOUR?'с '+hm(b.a)+' до '+hm(b.b):'около '+hm(b.a)):'наблюдать будет трудно')+(WXN.old?' (сохранённый прогноз)':'')+'</span>';
   el.hidden=false;
 }
 
@@ -4832,6 +5410,218 @@ if(window.claude&&typeof window.claude.use==='function'){
 }
 })();
 
+/* ===================== STAR MAP for a chosen date, drawn offline on a canvas ===================== */
+(function(){
+var A=window.Astronomy, S=window.Site, $=function(s){ return document.querySelector(s); };
+var canvas=$('#smCanvas'), ctx=canvas.getContext('2d');
+var W=2400, H=3000, CX=1200, CY=1180, R=1030, MAG_LIMIT=6, SITE='vzidkov527-ctrl.github.io';
+var FONT_TITLE='"Cormorant","Cormorant Garamond",Georgia,serif', FONT_TEXT='"Golos Text",system-ui,sans-serif';
+var THEMES={
+  night:{bg:'#0a0d1c',disc:'#0e1430',ink:'#f2e9d6',accent:'#f1c56f',line:'rgba(160,185,255,.42)',star:'#ffffff',label:'rgba(205,215,245,.8)'},
+  paper:{bg:'#f5efe3',disc:'#fbf7ee',ink:'#2a2418',accent:'#8f6200',line:'rgba(60,50,30,.42)',star:'#1c1810',label:'rgba(60,50,30,.8)'},
+  black:{bg:'#000000',disc:'#0a0a0a',ink:'#ffffff',accent:'#ffffff',line:'rgba(255,255,255,.34)',star:'#ffffff',label:'rgba(255,255,255,.72)'},
+  newyear:{bg:'#230b11',disc:'#320f17',ink:'#fdf1dc',accent:'#f6d27c',line:'rgba(255,214,150,.42)',star:'#ffffff',label:'rgba(248,226,200,.86)',snow:true}
+};
+function drawFlake(x,y,r,color){
+  ctx.strokeStyle=color; ctx.lineWidth=Math.max(2,r/11); ctx.lineCap='round'; ctx.beginPath();
+  for(var i=0;i<6;i++){
+    var a=i*Math.PI/3, c=Math.cos(a), s=Math.sin(a), bx=x+c*r*.62, by=y+s*r*.62;
+    ctx.moveTo(x,y); ctx.lineTo(x+c*r,y+s*r);
+    ctx.moveTo(bx,by); ctx.lineTo(bx+Math.cos(a+.8)*r*.26,by+Math.sin(a+.8)*r*.26);
+    ctx.moveTo(bx,by); ctx.lineTo(bx+Math.cos(a-.8)*r*.26,by+Math.sin(a-.8)*r*.26);
+  }
+  ctx.stroke();
+}
+/* snowfall around the disc: a fixed pseudo-random pattern, so the same map always looks the same */
+function drawSnow(t){
+  var seed=7, next=function(){ seed=seed*16807%2147483647; return seed/2147483647; };
+  ctx.fillStyle=t.ink;
+  for(var i=0;i<260;i++){
+    var x=next()*W, y=next()*H, r=2+next()*5;
+    if(Math.hypot(x-CX,y-CY)<R+70||(y>2360&&y<2720&&x>150&&x<2250)){ continue; }
+    ctx.globalAlpha=.2+next()*.45; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=.8;
+  [[170,170,70],[2230,170,70],[170,2830,58],[2230,2830,58],[130,1180,34],[2270,1180,34]].forEach(function(f){ drawFlake(f[0],f[1],f[2],t.accent); });
+  ctx.globalAlpha=1;
+}
+var PLANETS=[['Mercury','Меркурий'],['Venus','Венера'],['Mars','Марс'],['Jupiter','Юпитер'],['Saturn','Сатурн']];
+/* the catalogue covers Russian and Belarusian towns without the two capitals of federal rank; a few foreign cities help for gifts */
+var EXTRA_CITIES=[['Москва','',55.756,37.617,0,'RU'],['Санкт-Петербург','',59.939,30.316,0,'RU'],['Киев','',50.45,30.523,0,'UA'],['Алматы','',43.238,76.946,0,'KZ'],['Астана','',51.169,71.449,0,'KZ'],['Ташкент','',41.311,69.28,0,'UZ'],['Берлин','',52.52,13.405,0,'DE'],['Париж','',48.857,2.352,0,'FR'],['Лондон','',51.507,-0.128,0,'GB'],['Рим','',41.903,12.496,0,'IT'],['Стамбул','',41.008,28.978,0,'TR'],['Дубай','',25.205,55.271,0,'AE'],['Нью-Йорк','',40.713,-74.006,0,'US'],['Токио','',35.676,139.65,0,'JP']];
+var stars=null, cons=null, named=null, cities=null, place=null, loading=null, timer=0;
+
+function eqVec(ra,dec){ var a=ra*Math.PI/180, d=dec*Math.PI/180, c=Math.cos(d); return [c*Math.cos(a),c*Math.sin(a),Math.sin(d)]; }
+function loadData(){
+  if(loading) return loading;
+  loading=Promise.all([
+    fetch('sky/catalog.json').then(function(r){ if(!r.ok) throw new Error('cat'); return r.json(); }),
+    fetch('sky/stars.txt').then(function(r){ if(!r.ok) throw new Error('bin'); return r.text(); })
+  ]).then(function(res){
+    var cat=res[0], bin=atob(res[1].trim()), n=Math.floor(bin.length/7), u=new Uint8Array(bin.length), i;
+    for(i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    var dv=new DataView(u.buffer), byIdx={};
+    stars=[];
+    for(i=0;i<n;i++){
+      var o=i*7, mag=dv.getInt16(o+4,true)/100;
+      byIdx[i]=mag;
+      if(mag<=MAG_LIMIT) stars.push({v:eqVec(dv.getUint16(o,true)/65535*360,dv.getInt16(o+2,true)/32767*90),mag:mag});
+    }
+    cons=cat.cons.map(function(c){
+      return {ru:c.ru,lab:eqVec(c.lab[0],c.lab[1]),lines:c.l.map(function(seg){ return seg.map(function(p){ return eqVec(p[0],p[1]); }); })};
+    });
+    named=cat.names.filter(function(x){ return x[1]&&byIdx[x[0]]<2.2; }).map(function(x){
+      var o=x[0]*7; return {name:x[1],mag:byIdx[x[0]],v:eqVec(dv.getUint16(o,true)/65535*360,dv.getInt16(o+2,true)/32767*90)};
+    }).sort(function(a,b){ return a.mag-b.mag; });
+    cities=EXTRA_CITIES.concat(cat.cities);
+    var seen={};
+    $('#smCities').innerHTML=cities.filter(function(c){ if(seen[c[0]]) return false; seen[c[0]]=1; return true; }).map(function(c){ return '<option value="'+S.esc(c[0])+'">'; }).join('');
+  });
+  return loading;
+}
+/* time zone of a place: Russian zones by longitude bands, the rest by solar time */
+function guessTz(lon,country){
+  if(country==='RU'){
+    var b=[[23,2],[50,3],[55.5,4],[72,5],[77,6],[102,7],[113,8],[130.8,9],[145,10],[155,11]];
+    for(var i=0;i<b.length;i++) if(lon<=b[i][0]) return b[i][1];
+    return 12;
+  }
+  return Math.round(lon/15);
+}
+function setPlace(name,lat,lon,country){ place={name:name,lat:lat,lon:lon}; $('#smTz').value=String(guessTz(lon,country)); }
+
+function drawText(text,x,y,font,color,maxW,spacing){
+  ctx.font=font; ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  if('letterSpacing' in ctx) ctx.letterSpacing=(spacing||0)+'px';
+  if(maxW){ var w=ctx.measureText(text).width; if(w>maxW){ var size=parseFloat(font.match(/(\d+)px/)[1])*maxW/w; ctx.font=font.replace(/\d+px/,Math.floor(size)+'px'); } }
+  ctx.fillText(text,x,y);
+  if('letterSpacing' in ctx) ctx.letterSpacing='0px';
+}
+function drawMoon(x,y,r,date,t){
+  var phase=A.MoonPhase(date)*Math.PI/180, k=Math.cos(phase), waxing=phase<Math.PI;
+  ctx.fillStyle=t.line; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=t.accent; ctx.beginPath();
+  ctx.arc(x,y,r,-Math.PI/2,Math.PI/2,!waxing);
+  ctx.ellipse(x,y,Math.abs(k)*r,r,0,Math.PI/2,-Math.PI/2,waxing===(k>0));
+  ctx.fill();
+}
+function render(){
+  if(!stars) return;
+  var dateV=$('#smDate').value, timeV=$('#smTime').value||'21:00';
+  if(!dateV||!place) return;
+  var d=dateV.split('-'), tm=timeV.split(':'), tz=+$('#smTz').value;
+  var date=new Date(Date.UTC(+d[0],+d[1]-1,+d[2],+tm[0],+tm[1])-tz*3600000);
+  var obs=new A.Observer(place.lat,place.lon,0), m=A.Rotation_EQJ_HOR(date,obs).rot, t=THEMES[$('#smTheme').value]||THEMES.night;
+  /* J2000 to horizon: x north, y west, z zenith; the map looks up, so east is on the left */
+  function hor(v){ return [v[0]*m[0][0]+v[1]*m[1][0]+v[2]*m[2][0],v[0]*m[0][1]+v[1]*m[1][1]+v[2]*m[2][1],v[0]*m[0][2]+v[1]*m[1][2]+v[2]*m[2][2]]; }
+  function xy(h){ var k=R/(1+h[2]); return [CX+h[1]*k,CY-h[0]*k]; }
+  var placed=[];
+  function label(text,x,y,font,color){
+    ctx.font=font; var w=ctx.measureText(text).width/2+8, h=30;
+    if(x-w<CX-R||x+w>CX+R) return;
+    for(var i=0;i<placed.length;i++){ var p=placed[i]; if(Math.abs(p[0]-x)<p[2]+w&&Math.abs(p[1]-y)<h+p[3]) return; }
+    placed.push([x,y,w,h]); ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text,x,y);
+  }
+  ctx.fillStyle=t.bg; ctx.fillRect(0,0,W,H);
+  if(t.snow) drawSnow(t);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.fillStyle=t.disc; ctx.fill(); ctx.clip();
+  if($('#smLines').checked){
+    ctx.strokeStyle=t.line; ctx.lineWidth=2.4; ctx.beginPath();
+    cons.forEach(function(c){ c.lines.forEach(function(seg){
+      for(var i=0;i<seg.length-1;i++){
+        var a=hor(seg[i]), b=hor(seg[i+1]);
+        if(a[2]<-0.3&&b[2]<-0.3) continue;
+        if(a[2]<-0.9||b[2]<-0.9) continue;
+        var p=xy(a), q=xy(b); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]);
+      }
+    }); });
+    ctx.stroke();
+  }
+  ctx.fillStyle=t.star;
+  stars.forEach(function(s){
+    var h=hor(s.v); if(h[2]<=0) return;
+    var p=xy(h), f=Math.max(0,MAG_LIMIT+0.2-s.mag);
+    ctx.globalAlpha=Math.min(1,0.42+f*0.16);
+    ctx.beginPath(); ctx.arc(p[0],p[1],1.7+Math.pow(f,1.5)*0.48,0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  PLANETS.concat([['Moon','Луна']]).forEach(function(b){
+    var eq=A.Equator(A.Body[b[0]],date,obs,true,true), hz=A.Horizon(date,obs,eq.ra,eq.dec,null);
+    if(hz.altitude<=0) return;
+    var al=hz.altitude*Math.PI/180, az=hz.azimuth*Math.PI/180, p=xy([Math.cos(al)*Math.cos(az),-Math.cos(al)*Math.sin(az),Math.sin(al)]);
+    if(b[0]==='Moon') drawMoon(p[0],p[1],34,date,t);
+    else { ctx.fillStyle=t.accent; ctx.beginPath(); ctx.arc(p[0],p[1],15,0,Math.PI*2); ctx.fill(); }
+    label(b[1],p[0],p[1]+(b[0]==='Moon'?64:46),'600 34px '+FONT_TEXT,t.accent);
+  });
+  if($('#smNames').checked){
+    named.forEach(function(s){ var h=hor(s.v); if(h[2]<=0.03) return; var p=xy(h); label(s.name,p[0],p[1]+36,'500 28px '+FONT_TEXT,t.label); });
+    cons.forEach(function(c){ var h=hor(c.lab); if(h[2]<=0.05) return; var p=xy(h); label(c.ru.toUpperCase(),p[0],p[1],'500 25px '+FONT_TEXT,t.label); });
+  }
+  ctx.restore();
+  ctx.strokeStyle=t.accent; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(CX,CY,R,0,Math.PI*2); ctx.stroke();
+  [['С',CX,CY-R-30],['Ю',CX,CY+R+70],['В',CX-R-42,CY+14],['З',CX+R+42,CY+14]].forEach(function(c){ drawText(c[0],c[1],c[2],'500 38px '+FONT_TEXT,t.accent); });
+  var when=new Date(Date.UTC(+d[0],+d[1]-1,+d[2])).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/\s*г\.$/,'');
+  var title=$('#smTitle').value.trim(), coords=S.fmtCoord({lat:place.lat,lon:place.lon});
+  if(title) drawText(title,CX,2470,'600 124px '+FONT_TITLE,t.ink,2100);
+  drawText(when+', '+timeV,CX,2600,'500 58px '+FONT_TEXT,t.accent,2100);
+  drawText(place.name+' · '+coords,CX,2680,'400 42px '+FONT_TEXT,t.ink,2100);
+  drawText('Космос ближе, чем кажется · '+SITE,CX,2860,'400 30px '+FONT_TEXT,t.label,2100,1);
+  canvas.setAttribute('aria-label','Звёздная карта: '+place.name+', '+when+', '+timeV);
+  $('#smSave').disabled=false;
+}
+function schedule(){ clearTimeout(timer); timer=setTimeout(render,120); }
+function fileName(){ return 'zvezdnaya-karta-'+$('#smDate').value+'.png'; }
+function save(){
+  canvas.toBlob(function(b){
+    if(!b){ S.toast('Не удалось сохранить картинку'); return; }
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fileName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },5000);
+  },'image/png');
+}
+function share(){
+  canvas.toBlob(function(b){
+    if(!b) return;
+    var f=new File([b],fileName(),{type:'image/png'});
+    navigator.share({files:[f],title:'Звёздная карта'}).catch(function(){});
+  },'image/png');
+}
+function onCity(){
+  var v=$('#smCity').value.trim().toLowerCase(), note=$('#smNote');
+  if(!cities||!v) return;
+  var c=cities.filter(function(x){ return x[0].toLowerCase()===v; })[0];
+  if(c){ setPlace(c[0],c[2],c[3],c[5]); note.textContent='Пояс подбирается по долготе города. Проверьте его: для старых дат он мог быть другим, а час разницы заметно поворачивает небо.'; schedule(); }
+  else note.textContent='Такого города нет в списке, карта пока построена для прежнего места. Выберите ближайший крупный город.';
+}
+function init(){
+  var tzSel=$('#smTz'), html='';
+  for(var i=-12;i<=14;i++) html+='<option value="'+i+'">UTC'+(i<0?'−'+(-i):'+'+i)+'</option>';
+  tzSel.innerHTML=html;
+  var now=new Date(); $('#smDate').value=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  var l=S.loc(); $('#smCity').value=S.locLabel(); setPlace(S.locLabel(),l.lat,l.lon,'RU');
+  tzSel.value=String(-new Date().getTimezoneOffset()/60);
+  if(window.File&&navigator.canShare&&navigator.canShare({files:[new File([''],'t.png',{type:'image/png'})]})) $('#smShare').hidden=false;
+  ['#smTitle','#smDate','#smTime','#smTz','#smTheme','#smLines','#smNames'].forEach(function(id){ $(id).addEventListener(id==='#smTitle'?'input':'change',schedule); });
+  $('#smDate').addEventListener('input',schedule); $('#smTime').addEventListener('input',schedule);
+  $('#smCity').addEventListener('change',onCity);
+  $('#smForm').addEventListener('submit',function(e){ e.preventDefault(); });
+  $('#smSave').addEventListener('click',save); $('#smShare').addEventListener('click',share);
+  var start=function(){
+    var fonts=document.fonts&&document.fonts.load?Promise.all(['600 124px Cormorant','500 58px "Golos Text"','400 42px "Golos Text"','500 25px "Golos Text"','600 34px "Golos Text"'].map(function(f){ return document.fonts.load(f,'Небо').catch(function(){}); })):Promise.resolve();
+    Promise.all([loadData(),fonts]).then(function(){ $('#smLoading').hidden=true; render(); }).catch(function(){ $('#smLoading').textContent='Не удалось загрузить звёздный каталог. Обновите страницу.'; });
+  };
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); start(); } },{rootMargin:'400px'});
+    io.observe($('#skymap'));
+  } else start();
+}
+init();
+window.StarMap={render:render,preset:function(o){
+  $('#smDate').value=o.date; $('#smTime').value=o.time; $('#smTitle').value=o.title; $('#smTheme').value=o.theme;
+  render(); S.goTo('skymap');
+}};
+})();
+
 /* ===================== OBJECT OF THE DAY and QUESTION OF THE DAY ===================== */
 (function(){
 var A=window.Astronomy, S=window.Site, esc=S.esc, $=function(s){ return document.querySelector(s); };
@@ -5084,21 +5874,912 @@ $('#dyFile').addEventListener('change',function(){
 $('#dyDate').value=today(); $('#dyDate').max=today();
 $('#dyList').innerHTML=ALL.map(function(it){ return '<option value="'+esc(it.name)+'">'; }).join('');
 all();
+document.addEventListener('diary:changed',function(){ notes=cleanNotes(S.loadJSON('diary.notes',[])); all(); });
+S.diary={all:ALL,ach:ACH,seen:function(){ return seen; },notes:function(){ return notes; }};
 })();
 
-/* ---------- countdown to the New Year on the first screen; hides itself after the holidays ---------- */
+/* ===================== NEW YEAR season: decorations by date, removed by itself after the holidays. ?ny=1 and ?ny=0 override the date for a preview ===================== */
 (function(){
-var box=document.getElementById('nyCount'), now=new Date(), mo=now.getMonth(), year=mo>=6?now.getFullYear()+1:now.getFullYear(), target=new Date(year,0,1);
-if(mo>0&&mo<6||(mo===0&&now.getDate()>14)) return;
+var param=new URLSearchParams(location.search).get('ny'), now=new Date(), mo=now.getMonth(), day=now.getDate();
+if(param==='0'||(param!=='1'&&!((mo===11&&day>=20)||(mo===0&&day<=14)))) return;
+var A=window.Astronomy, S=window.Site, root=document.documentElement, hero=document.querySelector('.hero');
+var year=mo>=6?now.getFullYear()+1:now.getFullYear(), target=new Date(year,0,1,0,0,0), RM=S.reduceMotion;
+var snowOn=false, snowRaf=0, ids={};
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function plural(n,a,b,c){ var m=n%100, k=n%10; return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c; }
-function p(x){ return (x<10?'0':'')+x; }
+function dmy(d){ return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}); }
+var DIRS=['на севере','на северо-востоке','на востоке','на юго-востоке','на юге','на юго-западе','на западе','на северо-западе'];
+function dirOf(az){ return DIRS[Math.round(az/45)%8]; }
+
+/* ---------- decorations ---------- */
+var LAMPS=['#ffb627','#ff3b30','#2fd46e','#ffe6b0','#ff5fa2'];
+var BALLS=[['#ff6b5e','#a8120f','#4a0506'],['#ffe08a','#c98a12','#5c3a02'],['#f4f6f2','#aeb6ae','#3f4a42'],['#7fe6a4','#127a48','#04301b']];
+/* gradients live in one hidden svg so that every garland on the page can share them */
+function buildDefs(){
+  var h='<svg class="ny-defs" aria-hidden="true"><defs>';
+  LAMPS.forEach(function(c,i){
+    h+='<radialGradient id="nyH'+i+'"><stop offset="0" stop-color="'+c+'"/><stop offset=".3" stop-color="'+c+'" stop-opacity=".82"/><stop offset=".62" stop-color="'+c+'" stop-opacity=".3"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="nyB'+i+'" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#fffdf2"/><stop offset=".38" stop-color="#fff3cf"/><stop offset=".72" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
+  });
+  BALLS.forEach(function(b,i){ h+='<radialGradient id="nyBall'+i+'" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="'+b[0]+'"/><stop offset=".55" stop-color="'+b[1]+'"/><stop offset="1" stop-color="'+b[2]+'"/></radialGradient>'; });
+  h+='<linearGradient id="nyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#f0c452"/><stop offset="1" stop-color="#a86d10"/></linearGradient>'+
+    '<linearGradient id="nyCoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4504a"/><stop offset=".5" stop-color="#cf1f29"/><stop offset="1" stop-color="#7c0a15"/></linearGradient>'+
+    '<linearGradient id="nySled" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e32f35"/><stop offset=".55" stop-color="#a0121c"/><stop offset="1" stop-color="#5a0710"/></linearGradient>'+
+    '<linearGradient id="nyWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d3ee"/></linearGradient>'+
+    '<radialGradient id="nySkin" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#ffe6d0"/><stop offset="1" stop-color="#e9ad8c"/></radialGradient>'+
+    '<linearGradient id="nyHide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98450"/><stop offset=".6" stop-color="#8a5a30"/><stop offset="1" stop-color="#5a3719"/></linearGradient>'+
+    '<radialGradient id="nyBell" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff5c6"/><stop offset=".6" stop-color="#e9b43a"/><stop offset="1" stop-color="#8a5a0c"/></radialGradient>';
+  return el('div',null,h+'</defs></svg>').firstChild;
+}
+/* the tree is painted once onto a canvas needle by needle, then only its lamps stay live above it */
+function buildTree(){
+  var W=1000, H=1500, TOP=135, BASE=1235, HW=445, cv=document.createElement('canvas'), c=cv.getContext('2d'), seed=2027;
+  cv.width=W; cv.height=H;
+  function r(){ seed=seed*16807%2147483647; return seed/2147483647; }
+  function hw(y){ return HW*Math.pow((y-TOP)/(BASE-TOP),.9); }
+  function cl(x){ return x<0?0:x>1?1:x; }
+  var NEEDLE=['#08231a','#0d3322','#13452c','#1b5a38','#287247','#3b8c5a','#5aa875'], buckets, snow;
+  function reset(){ buckets=NEEDLE.map(function(){ return []; }); snow=[]; }
+  function flush(){
+    c.lineCap='round'; c.lineWidth=2.5;
+    buckets.forEach(function(b,i){ c.strokeStyle=NEEDLE[i]; c.beginPath(); for(var k=0;k<b.length;k+=4){ c.moveTo(b[k],b[k+1]); c.lineTo(b[k+2],b[k+3]); } c.stroke(); });
+    c.strokeStyle='rgba(236,244,255,.88)'; c.lineWidth=3.2; c.beginPath(); for(var k=0;k<snow.length;k+=4){ c.moveTo(snow[k],snow[k+1]); c.lineTo(snow[k+2],snow[k+3]); } c.stroke();
+    reset();
+  }
+  function bough(y,s,depth,hwY){
+    var len=hwY*(.74+r()*.3), sx=500+s*len*.08, tx=500+s*len, ty=y+22+len*.12*(.5+r())+depth*hwY*.15, mx=(sx+tx)/2+s*12, my=y-8*(1-depth);
+    var steps=Math.max(5,Math.floor(len/10));
+    for(var i=2;i<=steps;i++){
+      var t=i/steps, u=1-t, px=u*u*sx+2*u*t*mx+t*t*tx, py=u*u*y+2*u*t*my+t*t*ty, dir=Math.atan2(2*u*(my-y)+2*t*(ty-my),2*u*(mx-sx)+2*t*(tx-mx));
+      var nl=(19+r()*15)*(1-.32*t), base=t*.5+depth*.24+(s<0?.14:-.06)+(r()-.5)*.26-(1-(y-TOP)/(BASE-TOP))*-.1, sh=cl(base);
+      for(var n=0;n<3;n++){
+        var a=dir+(n===2?(r()-.5)*.3:(n?1:-1)*(.5+r()*.55)), idx=Math.min(6,Math.floor(cl(sh+(r()-.5)*.16)*7));
+        buckets[idx].push(px,py,px+Math.cos(a)*nl,py+Math.sin(a)*nl);
+      }
+      if(t>.5&&r()<.17){ var sl=9+r()*13; snow.push(px-sl/2,py-4,px+sl/2,py-4+(s*2)); }
+    }
+  }
+  /* base: dark mass behind the boughs, so gaps read as depth */
+  var tr=c.createLinearGradient(460,0,540,0); tr.addColorStop(0,'#2d1a0d'); tr.addColorStop(.45,'#6c4526'); tr.addColorStop(1,'#1f1208');
+  c.fillStyle=tr; c.fillRect(462,1180,76,170);
+  var mass=c.createLinearGradient(0,TOP,0,BASE); mass.addColorStop(0,'#0b2b1c'); mass.addColorStop(1,'#061a11');
+  c.fillStyle=mass; c.beginPath(); c.moveTo(500,TOP); c.lineTo(500+HW*.86,BASE); c.quadraticCurveTo(500,BASE+50,500-HW*.86,BASE); c.closePath(); c.fill();
+  reset();
+  for(var y=BASE;y>TOP+8;y-=15+(y-TOP)*.008){
+    var w=hw(y), n=Math.round(8+w/12), list=[];
+    for(var i=0;i<n;i++){ var th=((i+r())/n)*Math.PI-Math.PI/2; list.push(th); }
+    list.sort(function(a,b){ return Math.abs(b)-Math.abs(a); });
+    list.forEach(function(th){ bough(y+(r()-.5)*10,Math.sin(th),Math.cos(th),w); });
+    flush();
+  }
+  /* soft shade on the side away from the light */
+  c.globalCompositeOperation='source-atop';
+  var sh=c.createLinearGradient(60,0,940,0); sh.addColorStop(0,'rgba(255,240,200,.05)'); sh.addColorStop(.55,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(0,8,20,.42)');
+  c.fillStyle=sh; c.fillRect(0,0,W,H); c.globalCompositeOperation='source-over';
+  /* spiral of tinsel beads */
+  function spiral(u,turns,ph){ var y=TOP+70+u*(BASE-TOP-110), a=u*Math.PI*2*turns+ph, w=hw(y)*.93; return {x:500+Math.sin(a)*w,y:y+Math.cos(a)*w*.13,front:Math.cos(a)>-.12,d:Math.cos(a)}; }
+  for(var u=0;u<1;u+=.0007){
+    var p=spiral(u,5.2,.6); if(!p.front) continue;
+    var br=4.2+u*2.2, bg=c.createRadialGradient(p.x-1.5,p.y-1.5,.5,p.x,p.y,br);
+    bg.addColorStop(0,'#fff7cf'); bg.addColorStop(.5,'#e9bb4a'); bg.addColorStop(1,'#7a5310');
+    c.fillStyle=bg; c.beginPath(); c.arc(p.x,p.y,br,0,6.283); c.fill();
+  }
+  /* glass baubles with a hook, a soft shadow and a window reflection */
+  var GL=[['#ff8a7c','#c9161d','#3f0406'],['#fff0ae','#e0a21d','#5a3703'],['#ec97ab','#8e1238','#2e0413'],['#f8f8f2','#b4b9ad','#454c42'],['#ff9a7e','#d8431f','#4a1204'],['#fff0ae','#c98a12','#4c2f02']], placed=[];
+  for(var a=0;a<900&&placed.length<46;a++){
+    var by=TOP+150+r()*(BASE-TOP-210), bw=hw(by)*.84, bx=500+(r()*2-1)*bw, br2=20+(by-TOP)/(BASE-TOP)*26*(.8+r()*.4), ok=true;
+    placed.forEach(function(q){ if(Math.hypot(q[0]-bx,q[1]-by)<q[2]+br2+50) ok=false; });
+    if(!ok) continue; placed.push([bx,by,br2]);
+    var g=GL[placed.length%GL.length];
+    c.fillStyle='rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(bx+br2*.14,by+br2*.28,br2*1.02,br2*.96,0,0,6.283); c.fill();
+    c.strokeStyle='#d8c58c'; c.lineWidth=2; c.beginPath(); c.moveTo(bx,by-br2-16); c.lineTo(bx,by-br2); c.stroke();
+    var bg2=c.createRadialGradient(bx-br2*.36,by-br2*.4,br2*.05,bx,by,br2*1.04); bg2.addColorStop(0,g[0]); bg2.addColorStop(.55,g[1]); bg2.addColorStop(1,g[2]);
+    c.fillStyle=bg2; c.beginPath(); c.arc(bx,by,br2,0,6.283); c.fill();
+    var rim=c.createRadialGradient(bx+br2*.3,by+br2*.42,0,bx+br2*.3,by+br2*.42,br2*.6); rim.addColorStop(0,'rgba(255,255,255,.34)'); rim.addColorStop(1,'rgba(255,255,255,0)');
+    c.fillStyle=rim; c.beginPath(); c.arc(bx,by,br2,0,6.283); c.fill();
+    c.save(); c.translate(bx-br2*.38,by-br2*.42); c.rotate(-.5); c.fillStyle='rgba(255,255,255,.86)'; c.beginPath(); c.ellipse(0,0,br2*.14,br2*.26,0,0,6.283); c.fill(); c.restore();
+    if(placed.length%3===0){ c.strokeStyle='rgba(255,236,170,.72)'; c.lineWidth=br2*.07; c.beginPath(); c.ellipse(bx,by+br2*.05,br2*.98,br2*.26,0,0,Math.PI); c.stroke(); c.beginPath(); c.ellipse(bx,by-br2*.2,br2*.92,br2*.2,0,0,Math.PI); c.stroke(); }
+    var cap=c.createLinearGradient(bx-8,0,bx+8,0); cap.addColorStop(0,'#fff0ba'); cap.addColorStop(.5,'#d9a93c'); cap.addColorStop(1,'#6e4a0d');
+    c.fillStyle=cap; c.fillRect(bx-br2*.26,by-br2-7,br2*.52,10);
+  }
+  /* snowy ground and presents */
+  var gr=c.createRadialGradient(500,1420,20,500,1420,470); gr.addColorStop(0,'#ffffff'); gr.addColorStop(.72,'#d5e2f6'); gr.addColorStop(1,'rgba(205,220,245,0)');
+  c.globalCompositeOperation='destination-over'; c.fillStyle=gr; c.beginPath(); c.ellipse(500,1420,500,76,0,0,6.283); c.fill(); c.globalCompositeOperation='source-over';
+  function present(x,y,w,h,top,side,rib){
+    var d=w*.2;
+    c.fillStyle=side; c.beginPath(); c.moveTo(x+w,y); c.lineTo(x+w+d,y-d*.55); c.lineTo(x+w+d,y+h-d*.55); c.lineTo(x+w,y+h); c.closePath(); c.fill();
+    c.fillStyle=top; c.fillRect(x,y,w,h);
+    c.fillStyle=side; c.globalAlpha=.55; c.beginPath(); c.moveTo(x,y); c.lineTo(x+d,y-d*.55); c.lineTo(x+w+d,y-d*.55); c.lineTo(x+w,y); c.closePath(); c.fill(); c.globalAlpha=1;
+    c.fillStyle=rib; c.fillRect(x+w/2-w*.07,y,w*.14,h); c.fillRect(x,y+h/2-w*.07,w,w*.14);
+    c.strokeStyle=rib; c.lineWidth=w*.07; c.beginPath(); c.ellipse(x+w/2-w*.14,y-w*.1,w*.16,w*.1,-.5,0,6.283); c.stroke(); c.beginPath(); c.ellipse(x+w/2+w*.14,y-w*.1,w*.16,w*.1,.5,0,6.283); c.stroke();
+  }
+  present(120,1275,190,150,'#c0212c','#7a0d16','#f4d67e');
+  present(650,1250,230,175,'#d9a436','#8a6214','#b81f29');
+  present(350,1340,140,92,'#14906e','#0a5a44','#ffcfe0');
+  present(540,1352,120,80,'#8e1a2c','#560c18','#f4d67e');
+  /* faceted star on the top */
+  var glow=c.createRadialGradient(500,112,10,500,112,190); glow.addColorStop(0,'rgba(255,226,140,.8)'); glow.addColorStop(.35,'rgba(255,205,100,.3)'); glow.addColorStop(1,'rgba(255,200,90,0)');
+  c.fillStyle=glow; c.fillRect(300,0,400,330);
+  for(var k=0;k<10;k++){
+    var a1=-Math.PI/2+k*Math.PI/5, a2=a1+Math.PI/5, r1=k%2?36:96, r2=k%2?96:36;
+    c.fillStyle=k%2?'#c98a18':'#ffe699'; c.beginPath(); c.moveTo(500,112); c.lineTo(500+Math.cos(a1)*r1,112+Math.sin(a1)*r1); c.lineTo(500+Math.cos(a2)*r2,112+Math.sin(a2)*r2); c.closePath(); c.fill();
+  }
+  /* live lamps on a second spiral */
+  var lamps='', LN=70;
+  for(var l=0;l<LN;l++){
+    var q=spiral((l+.5)/LN,6.6,2.4), kk=l%LAMPS.length, st='style="--d:'+(3+(l*53%33)/10).toFixed(1)+'s;--o:-'+((l*29%47)/10).toFixed(1)+'s"';
+    if(!q.front) continue;
+    lamps+='<circle class="ny-halo" '+st+' cx="'+q.x.toFixed(0)+'" cy="'+q.y.toFixed(0)+'" r="58" fill="url(#nyH'+kk+')"/><circle cx="'+q.x.toFixed(0)+'" cy="'+q.y.toFixed(0)+'" r="9" fill="#fff8e6"/>';
+  }
+  var box=el('div','ny-tree'); box.setAttribute('role','img'); box.setAttribute('aria-label','Нарядная новогодняя ёлка');
+  box.appendChild(cv); box.insertAdjacentHTML('beforeend','<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+lamps+'</svg>');
+  return box;
+}
+function placeTree(){ var t=ids.tree; if(!t) return; var wide=innerWidth>=900, host=wide?document.body:document.getElementById('nyTree'); if(t.parentNode!==host) host.appendChild(t); }
+function deer(x,y){
+  var leg=function(d,w,col,hoof){ return '<path fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/><path fill="#2b1a0c" d="'+hoof+'"/>'; };
+  return '<g transform="translate('+x+' '+y+')">'+
+    '<g class="ny-legs-b">'+leg('M22 104C16 116 16 124 10 132 6 138 6 144 4 150',7,'#5a3719','M-1 148h10l1 7H-2Z')+'</g>'+
+    '<g class="ny-legs-b" style="animation-delay:-.2s">'+leg('M86 106C92 118 90 126 96 134 100 140 100 146 102 152',7,'#5a3719','M97 150h10l1 7H96Z')+'</g>'+
+    '<path fill="#f4e7cf" d="M6 78C-4 72-6 64 0 60 8 62 12 68 14 76Z"/>'+
+    '<path fill="url(#nyHide)" d="M8 88C10 72 32 64 56 66 78 64 96 68 104 80 110 96 100 112 82 116H30C14 114 6 102 8 88Z"/>'+
+    '<path fill="#e6d0ac" d="M30 112C46 119 72 119 90 108 82 118 42 121 30 112Z"/>'+
+    '<g class="ny-legs-a">'+leg('M28 108C24 120 26 128 22 136 18 142 20 148 18 154',8,'#7a4d27','M13 152h10l1 7H12Z')+'</g>'+
+    '<g class="ny-legs-a" style="animation-delay:-.2s">'+leg('M80 110C86 120 82 128 86 136 90 142 88 148 90 154',8,'#7a4d27','M85 152h10l1 7H84Z')+'</g>'+
+    '<path fill="url(#nyHide)" d="M86 78C94 60 102 46 108 34L128 44C124 62 116 86 102 98Z"/><path fill="#f0dfc0" d="M100 72C106 80 108 90 104 100 98 94 96 84 100 72Z"/>'+
+    '<path fill="url(#nyHide)" d="M106 36C110 22 130 16 144 26 154 32 160 38 156 45 150 50 134 48 124 52 114 54 104 48 106 36Z"/>'+
+    '<path fill="#e8d3b0" d="M136 44C144 48 152 48 156 45 152 52 142 53 134 50Z"/>'+
+    '<circle cx="156" cy="39" r="5.4" fill="#e52d36"/><circle cx="154" cy="37" r="1.7" fill="#fff"/>'+
+    '<ellipse cx="132" cy="31" rx="3.1" ry="3.6" fill="#1a0f08"/><circle cx="133" cy="30" r="1" fill="#fff"/><path fill="none" stroke="#3a2412" stroke-width="1.4" d="M127 26C130 24 135 24 138 27"/>'+
+    '<path fill="#a06a3a" d="M110 30C102 22 92 22 88 28 94 36 104 38 112 36Z"/><path fill="#e8c8a6" d="M108 31C102 27 96 27 93 29 98 34 104 35 109 34Z"/>'+
+    '<path fill="none" stroke="#d9bb8c" stroke-width="4.2" stroke-linecap="round" d="M116 22C112 8 100-2 88-6M108 8 96 10M100 0 104-14M122 20C124 6 128-4 140-10M126 4 140 2M132-4 128-18"/>'+
+    '<path fill="none" stroke="#b2141f" stroke-width="7" d="M92 74C102 70 116 68 124 70"/><path fill="none" stroke="#b2141f" stroke-width="6" d="M14 82C34 74 62 74 96 78"/><path fill="none" stroke="#e9c469" stroke-width="1.6" stroke-dasharray="4 5" d="M14 82C34 74 62 74 96 78"/>'+
+    '<g fill="url(#nyBell)"><circle cx="100" cy="80" r="5"/><circle cx="110" cy="77" r="5"/><circle cx="120" cy="75" r="5"/><circle cx="40" cy="79" r="4.2"/><circle cx="56" cy="77" r="4.2"/><circle cx="72" cy="77" r="4.2"/></g></g>';
+}
+function buildSleigh(){
+  var spark='', i, tx=[8,34,62,20,50,84,110,4,70];
+  for(i=0;i<tx.length;i++) spark+='<path class="ny-spark" style="animation-delay:-'+(i*.31).toFixed(2)+'s" fill="#ffe9a0" d="M'+tx[i]+' '+(70+(i*29)%96)+'l3 7.5 7.5 3-7.5 3-3 7.5-3-7.5-7.5-3 7.5-3Z"/>';
+  var bag='<path fill="#5c2f96" d="M58 118C40 84 56 40 92 34 124 36 142 82 130 118Z"/><path fill="#7c4bc2" d="M70 110C58 84 70 52 92 46 80 62 76 86 84 112Z"/><path fill="none" stroke="#f3cf7f" stroke-width="5" stroke-linecap="round" d="M78 40C88 45 100 45 110 39"/>'+
+    '<rect x="112" y="72" width="34" height="46" rx="2" fill="#17956f"/><rect x="125" y="72" width="8" height="46" fill="#ffe7a8"/><rect x="92" y="86" width="30" height="32" rx="2" fill="#2a5cc4"/><rect x="104" y="86" width="7" height="32" fill="#f6f1df"/>';
+  var staff='<path stroke="#e6d6ac" stroke-width="6" stroke-linecap="round" d="M146 150 132 -14"/><path stroke="#9b8450" stroke-width="1.6" stroke-dasharray="8 10" d="M146 150 132 -14"/><path fill="#c9ecff" d="M132-40 142-22 132-8 122-22Z"/><path fill="#fff" fill-opacity=".8" d="M132-40 136-22 132-8Z"/>';
+  var wave='<g class="ny-wave"><path fill="url(#nyCoat)" d="M160 104C152 74 144 50 138 30L164 18C176 44 186 72 194 100Z"/><path fill="url(#nyWhite)" d="M130 36C138 28 158 18 170 14 174 18 176 26 174 30 160 34 146 40 136 48 132 46 130 40 130 36Z"/>'+
+    '<path fill="#c61f29" d="M134 26C126 10 132-8 148-10 164-10 172 6 168 20 158 20 144 24 134 26Z"/><path fill="#c61f29" d="M166 8C176 2 184 6 182 14 178 20 170 20 166 18Z"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" d="M140 12C142 2 148-2 154-3"/></g>';
+  var ded='<path fill="url(#nyCoat)" d="M150 158C144 110 156 74 196 68 232 74 248 110 246 158Z"/>'+
+    '<path fill="url(#nyWhite)" d="M188 76H214L222 158H180Z"/><path fill="none" stroke="#b5c6e3" stroke-width="1.6" d="M201 78V156"/>'+
+    '<path fill="#e7bb4f" d="M152 128C180 136 220 136 246 128L246 139C220 147 180 147 152 139Z"/>'+
+    '<path fill="none" stroke="#d9e6fb" stroke-opacity=".8" stroke-width="2" d="M160 150C166 142 174 142 178 150M226 150C230 142 238 142 242 150M232 100C236 94 240 96 240 102"/>'+
+    '<path fill="url(#nyCoat)" d="M224 88C248 94 266 104 282 116L270 132C250 126 230 114 212 104Z"/><path fill="url(#nyWhite)" d="M276 108 290 118 278 136 264 126Z"/><ellipse cx="290" cy="134" rx="11" ry="9.5" fill="#c61f29" transform="rotate(30 290 134)"/>'+
+    '<path fill="url(#nyWhite)" d="M172 48C176 60 214 64 238 48 248 74 238 112 206 134 180 112 160 76 172 48Z"/>'+
+    '<path fill="none" stroke="#b9cae8" stroke-width="2" stroke-linecap="round" d="M186 72C190 88 196 104 204 118M204 72C206 88 206 100 208 112M222 70C222 86 218 100 212 112M176 66C178 78 182 88 188 98"/>'+
+    '<path fill="url(#nySkin)" d="M174 28C176 8 226 6 236 28 240 46 226 60 204 60 184 60 170 46 174 28Z"/>'+
+    '<circle cx="186" cy="42" r="8" fill="#f3a899" fill-opacity=".65"/><circle cx="228" cy="42" r="7" fill="#f3a899" fill-opacity=".7"/>'+
+    '<ellipse cx="204" cy="33" rx="3.4" ry="4" fill="#2a1a10"/><ellipse cx="222" cy="33" rx="3.2" ry="4" fill="#2a1a10"/><circle cx="205" cy="32" r="1.1" fill="#fff"/><circle cx="223" cy="32" r="1.1" fill="#fff"/>'+
+    '<path fill="url(#nyWhite)" d="M194 26C200 20 208 20 212 25 206 24 200 25 196 29ZM216 25C220 20 228 20 232 26 228 25 222 25 218 29Z"/>'+
+    '<ellipse cx="214" cy="43" rx="7" ry="6" fill="#ee9685"/><circle cx="212" cy="41" r="1.8" fill="#fff" fill-opacity=".8"/>'+
+    '<path fill="url(#nyWhite)" d="M212 48C204 44 190 46 182 56 194 60 206 58 214 52ZM216 48C222 44 234 44 240 52 232 58 222 58 214 52Z"/><path fill="#a33b34" d="M208 57C212 60 218 60 222 57 220 62 210 62 208 57Z"/>'+
+    '<path fill="url(#nyCoat)" d="M172 26C166 2 190-12 214-10 234-8 246 8 242 26Z"/>'+
+    '<path fill="url(#nyWhite)" d="M166 24C184 12 228 12 246 24 250 34 246 40 240 38 222 28 188 28 172 40 164 38 162 30 166 24Z"/><path fill="none" stroke="#b9cae8" stroke-width="1.6" d="M180 26C182 30 182 32 180 34M196 22C198 26 198 28 196 30M214 22C216 26 216 28 214 30M232 26C234 30 234 32 232 34"/>';
+  var sled='<path fill="url(#nySled)" d="M48 118H206C256 134 320 130 356 84 366 70 382 72 384 84 378 132 334 172 268 174H86C54 174 40 146 48 118Z"/>'+
+    '<path fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="9" stroke-linecap="round" d="M62 134H206C240 146 300 144 338 110"/>'+
+    '<path fill="none" stroke="url(#nyGold)" stroke-width="6.5" stroke-linecap="round" d="M48 118H206C256 134 320 130 356 84 366 70 382 72 384 84"/>'+
+    '<g fill="none" stroke="url(#nyGold)" stroke-width="3.2" stroke-linecap="round"><path d="M92 158C78 150 80 134 94 134 104 136 104 148 96 148"/><path d="M122 158C150 142 180 168 206 154S256 146 280 158"/><path d="M196 138C208 132 216 142 208 148"/><path d="M296 150C316 142 336 124 346 104"/></g>'+
+    '<g transform="translate(160 140)" stroke="#f6edcf" stroke-width="2" stroke-linecap="round"><path d="M-11 0H11M-5.5-9.5 5.5 9.5M5.5-9.5-5.5 9.5"/></g>'+
+    '<path fill="none" stroke="#5a3a12" stroke-width="10" stroke-linecap="round" d="M26 190C76 206 320 206 380 192 414 184 424 158 404 146"/><path fill="none" stroke="url(#nyGold)" stroke-width="6.5" stroke-linecap="round" d="M26 190C76 206 320 206 380 192 414 184 424 158 404 146"/>'+
+    '<path stroke="url(#nyGold)" stroke-width="7" d="M100 172V198M190 174V202M286 172V198"/>';
+  var reins='<path fill="none" stroke="#7a2616" stroke-width="3" d="M296 136C344 118 400 104 468 88M296 134C350 124 470 112 594 86"/>'+
+    '<path fill="none" stroke="#e9c469" stroke-width="2.2" d="M386 104C410 106 440 110 470 112M520 118C540 112 570 104 596 104"/>';
+  var box=el('div','ny-fly'); box.setAttribute('aria-hidden','true');
+  box.innerHTML='<svg viewBox="-20 -44 760 268" aria-hidden="true">'+spark+staff+bag+wave+ded+sled+reins+deer(426,18)+deer(566,6)+'</svg>';
+  return box;
+}
+function garlandSvg(w,seedStart){
+  var span=w<700?128:190, n=Math.ceil(w/span), sag=13, d='', d2='', lamps='', c=seedStart||0;
+  for(var i=0;i<n;i++){
+    var x=i*span, x2=x+span, mx=x+span/2;
+    d+='M'+x+' 2Q'+mx+' '+(sag*2+2)+' '+x2+' 2'; d2+='M'+x+' 3.5Q'+mx+' '+(sag*2+.5)+' '+x2+' 3.5';
+    [.14,.38,.62,.86].forEach(function(t){
+      var px=x+span*t, py=2+(1-Math.pow(2*t-1,2))*sag, k=c%LAMPS.length, tilt=((c*37)%36)-18;
+      var st='style="--d:'+(3.4+(c*53%31)/10).toFixed(1)+'s;--o:-'+((c*29%47)/10).toFixed(1)+'s"';
+      lamps+='<g transform="translate('+px.toFixed(1)+' '+py.toFixed(1)+') rotate('+tilt+')">'+
+        '<circle class="ny-halo" '+st+' cy="14" r="37" fill="url(#nyH'+k+')"/>'+
+        '<rect x="-2.3" y="-.5" width="4.6" height="6" rx="1" fill="#16271d"/>'+
+        '<path class="ny-glass" '+st+' d="M0 5C3.9 6.4 5.1 10 4.5 13 3.9 16 1.6 18.4 0 19.4-1.6 18.4-3.9 16-4.5 13-5.1 10-3.9 6.4 0 5Z" fill="url(#nyB'+k+')"/>'+
+        '<ellipse cx="-1.6" cy="10" rx=".8" ry="2.2" fill="#fff" fill-opacity=".8"/></g>';
+      c++;
+    });
+  }
+  return '<svg viewBox="0 0 '+w+' 76" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><path class="ny-wire" d="'+d+'"/><path class="ny-wire b" d="'+d2+'"/>'+lamps+'</svg>';
+}
+function buildGarland(box,seed){ box.innerHTML=garlandSvg(Math.max(320,box.clientWidth||innerWidth),seed); }
+function ballSvg(k,len,r,delay){
+  var w=r*2+8, cx=w/2, cy=len+r+7, s=r/26, b=BALLS[k];
+  return '<svg class="ny-ball" style="animation-delay:-'+delay+'s" width="'+w+'" height="'+(cy+r+4)+'" viewBox="0 0 '+w+' '+(cy+r+4)+'" aria-hidden="true">'+
+    '<path d="M'+cx+' 0V'+(len+1)+'" stroke="#c9b27a" stroke-width="1"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#nyBall'+k+')"/>'+
+    '<path fill="none" stroke="#ffe7a8" stroke-opacity=".75" stroke-width="'+(1.8*s)+'" d="M'+(cx-r+1)+' '+(cy+2)+'Q'+cx+' '+(cy+13*s)+' '+(cx+r-1)+' '+(cy+2)+'M'+(cx-r+4*s)+' '+(cy+11*s)+'Q'+cx+' '+(cy+23*s)+' '+(cx+r-4*s)+' '+(cy+11*s)+'"/>'+
+    '<ellipse cx="'+(cx-r*.38)+'" cy="'+(cy-r*.42)+'" rx="'+(r*.2)+'" ry="'+(r*.3)+'" fill="#fff" fill-opacity=".7" transform="rotate(26 '+(cx-r*.38)+' '+(cy-r*.42)+')"/>'+
+    '<rect x="'+(cx-4.5)+'" y="'+(len)+'" width="9" height="8" rx="1.6" fill="#d9b45c"/><circle cx="'+cx+'" cy="'+len+'" r="2.4" fill="none" stroke="#d9b45c" stroke-width="1.2"/></svg>';
+}
+function buildLand(){
+  var seed=11, r=function(){ seed=seed*16807%2147483647; return seed/2147483647; }, far='', near='';
+  function tree(x,base,h,fill){ var w=h*.42; return '<path fill="'+fill+'" d="M'+x+' '+(base-h)+'L'+(x+w*.55)+' '+(base-h*.56)+'H'+(x+w*.28)+'L'+(x+w*.8)+' '+(base-h*.26)+'H'+(x+w*.4)+'L'+(x+w)+' '+base+'H'+(x-w)+'L'+(x-w*.4)+' '+(base-h*.26)+'H'+(x-w*.8)+'L'+(x-w*.28)+' '+(base-h*.56)+'H'+(x-w*.55)+'Z"/>'; }
+  for(var x=-20;x<1470;x+=34+r()*38){ var th=44+r()*42, tb=112+r()*10; if(x<760||x>985) far+=tree(x,tb,th,'#1d3d2b'); }
+  for(var y=-10;y<1470;y+=70+r()*120){ if(y>780&&y<960) continue; near+=tree(y,134+r()*8,52+r()*44,'#12291d'); }
+  /* the observer: a person at a telescope on a small hill, on the site's own subject */
+  var scope='<g fill="none" stroke="#1d1012" stroke-linecap="round"><path stroke-width="7" d="M838 86 894 52"/><path stroke-width="3.5" d="M866 72 852 113M866 72 880 113M866 72V113"/></g><g fill="#1d1012"><circle cx="824" cy="72" r="6.5"/><path d="M815 113 817 84Q824 76 831 84L834 113Z"/></g><circle cx="902" cy="47" r="2.2" fill="#f1c56f"/>';
+  return '<svg class="ny-land" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="868" cy="72" r="58" fill="#c9a24a" fill-opacity=".55"/>'+far+
+    '<path fill="#e9e4dc" d="M0 124C180 94 330 132 520 118S760 96 870 110 1190 134 1440 108V150H0Z"/>'+
+    '<path fill="none" stroke="#ffffff" stroke-width="2.4" d="M0 124C180 94 330 132 520 118S760 96 870 110 1190 134 1440 108"/>'+
+    scope+near+'<path fill="#f5f1e9" d="M0 142C260 126 520 148 780 138S1220 124 1440 140V150H0Z"/></svg>';
+}
+/* northern lights: curtains of vertical rays, drawn small and stretched, so the blur stays cheap */
+function startAurora(){
+  var cv=el('canvas','ny-aurora'), c=cv.getContext('2d'), W=0, H=0, raf=0, last=0, seen=true, stopped=false;
+  cv.setAttribute('aria-hidden','true');
+  var CURT=[
+    {base:.72,amp:.1,len:.62,k1:.016,k2:.037,sp:.17,ray:.42,a:.8,cols:['rgba(90,255,170,0)','rgba(70,255,160,.95)','rgba(70,235,190,.5)','rgba(120,120,255,.2)','rgba(170,90,255,0)']},
+    {base:.56,amp:.13,len:.5,k1:.011,k2:.029,sp:-.12,ray:.33,a:.62,cols:['rgba(120,255,200,0)','rgba(110,255,190,.8)','rgba(90,210,230,.42)','rgba(160,100,255,.3)','rgba(220,90,230,0)']},
+    {base:.42,amp:.09,len:.4,k1:.021,k2:.013,sp:.09,ray:.55,a:.45,cols:['rgba(190,120,255,0)','rgba(200,120,255,.7)','rgba(255,110,190,.4)','rgba(255,120,150,.12)','rgba(255,120,150,0)']}
+  ];
+  function size(){
+    var b=ids.aur?ids.aur.getBoundingClientRect():hero.getBoundingClientRect();
+    W=cv.width=Math.max(120,Math.ceil(hero.clientWidth/4)); H=cv.height=Math.max(60,Math.ceil(hero.clientHeight*.86/4));
+    CURT.forEach(function(q){
+      q.g=c.createLinearGradient(0,1,0,0);
+      q.cols.forEach(function(col,i){ q.g.addColorStop(i/(q.cols.length-1),col); });
+    });
+  }
+  function paint(t){
+    c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-over'; c.clearRect(0,0,W,H); c.globalCompositeOperation='lighter';
+    CURT.forEach(function(q){
+      c.fillStyle=q.g;
+      for(var x=0;x<W;x++){
+        var s=x*4;
+        var y=H*(q.base+q.amp*(Math.sin(s*q.k1*.25+t*q.sp)+.6*Math.sin(s*q.k2*.25-t*q.sp*1.6)));
+        var rays=.5+.5*Math.sin(s*q.ray*.25+t*.9+Math.sin(s*.007+t*.3)*3);
+        var body=Math.max(0,.5+.5*Math.sin(s*.0045+t*q.sp*.8+q.base*9));
+        var a=q.a*(.3+.7*rays*rays)*(.25+.75*body);
+        if(a<.02) continue;
+        var h=H*q.len*(.72+.28*rays);
+        c.globalAlpha=a; c.setTransform(1,0,0,h,x,y-h); c.fillRect(0,0,1.4,1);
+      }
+    });
+    c.globalAlpha=1;
+  }
+  function loop(t){
+    raf=0; if(stopped) return;
+    if(t-last>42&&seen&&!document.hidden&&document.getElementById('redlight').hidden){ last=t; paint(t/1000); }
+    raf=requestAnimationFrame(loop);
+  }
+  size(); paint(12);
+  addEventListener('resize',function(){ if(!stopped){ size(); paint(last/1000||12); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; }).observe(hero);
+  if(!RM) raf=requestAnimationFrame(loop);
+  cv.stopAurora=function(){ stopped=true; cancelAnimationFrame(raf); };
+  return cv;
+}
+function startSnow(){
+  var cv=el('canvas','ny-snow'); cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
+  var c=cv.getContext('2d'), W=0, H=0, flakes=[], last=0, visible=true, color='#e6efff', frames=0;
+  function pickColor(){ color=getComputedStyle(root).getPropertyValue('--bg').trim().charAt(1)==='f'?'#b8c4b4':'#f6f7f1'; }
+  function size(){
+    var dpr=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(70,Math.round(W/18)); flakes=[]; pickColor();
+    for(var i=0;i<n;i++){ var z=.35+Math.random()*.65; flakes.push({x:Math.random()*W,y:Math.random()*H,z:z,p:Math.random()*6.28}); }
+  }
+  function paint(){
+    c.clearRect(0,0,W,H);
+    flakes.forEach(function(f){ c.globalAlpha=.2+f.z*.45; c.fillStyle=color; c.beginPath(); c.arc(f.x,f.y,f.z*2.1,0,6.283); c.fill(); });
+  }
+  function tick(t){
+    snowRaf=0;
+    if(!snowOn) return;
+    var dt=Math.min(.05,(t-last)/1000||0); last=t;
+    if(visible&&!document.hidden&&document.getElementById('redlight').hidden){
+      if(++frames%90===0) pickColor();
+      flakes.forEach(function(f){ f.y+=(14+f.z*26)*dt; f.x+=Math.sin(t/1800+f.p)*7*f.z*dt; if(f.y>H+4){ f.y=-4; f.x=Math.random()*W; } });
+      paint();
+    }
+    snowRaf=requestAnimationFrame(tick);
+  }
+  size(); paint(); addEventListener('resize',size);
+  /* no snow over the planetarium: flakes there would look like moving stars */
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=!e[0].isIntersecting; cv.style.display=visible?'':'none'; root.classList.toggle('ny-nofly',!visible); },{threshold:.35}).observe(document.getElementById('plWrap'));
+  if(!RM){ snowOn=true; snowRaf=requestAnimationFrame(tick); }
+  return cv;
+}
+function decorate(on){
+  root.classList.toggle('ny',on);
+  if(on&&!ids.aur){
+    ids.aur=startAurora(); hero.insertBefore(ids.aur,hero.firstChild);
+    var heroH=function(){ root.style.setProperty('--ny-hero-h',hero.offsetHeight+'px'); }; heroH(); addEventListener('resize',heroH);
+    ids.snow=startSnow();
+    hero.insertAdjacentHTML('beforeend',buildLand()); ids.land=hero.querySelector('.ny-land');
+    ids.defs=buildDefs(); document.body.appendChild(ids.defs);
+    ids.fly=buildSleigh(); document.body.appendChild(ids.fly);
+    setTimeout(function(){ if(ids.defs&&!ids.tree){ ids.tree=buildTree(); placeTree(); } },60);
+    addEventListener('resize',placeTree);
+    ids.gar=el('div','ny-garland'); ids.gar.setAttribute('aria-hidden','true'); document.querySelector('header.top').appendChild(ids.gar); buildGarland(ids.gar,0);
+    /* every section gets a string of lights along its top edge and, in turn, baubles on one side */
+    ids.extra=[]; ids.secs=[];
+    /* lamps out of view stop twinkling: there are hundreds of them on a long page */
+    var lit='IntersectionObserver' in window?new IntersectionObserver(function(en){ en.forEach(function(e){ e.target.classList.toggle('idle',!e.isIntersecting); }); }):null;
+    document.querySelectorAll('section.block').forEach(function(s,i){
+      var g=el('div','ny-sec'); g.setAttribute('aria-hidden','true'); s.insertBefore(g,s.firstChild); buildGarland(g,i*7+3); ids.extra.push(g); ids.secs.push([g,i*7+3]); if(lit) lit.observe(g);
+      if(s.id==='newyear') return;
+      var b=el('div','ny-balls r'); b.setAttribute('aria-hidden','true');
+      b.innerHTML=ballSvg(i%4,46+(i*13)%34,26,(i*1.7).toFixed(1))+ballSvg((i+1)%4,24+(i*19)%30,19,(i*2.3).toFixed(1))+ballSvg((i+2)%4,58+(i*7)%22,22,(i*.9).toFixed(1));
+      s.insertBefore(b,s.firstChild); ids.extra.push(b);
+    });
+    var ft=document.querySelector('.foot'), fl=el('div',null,buildLand()).firstChild; fl.classList.add('flow'); ft.insertBefore(fl,ft.firstChild); ids.extra.push(fl);
+    addEventListener('resize',function(){ if(ids.gar){ buildGarland(ids.gar,0); ids.secs.forEach(function(x){ buildGarland(x[0],x[1]); }); } });
+    /* the garland hangs over the page, so it stays only at the top where it covers no text */
+    addEventListener('scroll',function(){ if(ids.gar) ids.gar.classList.toggle('away',scrollY>60); },{passive:true});
+  } else if(!on&&ids.aur){
+    snowOn=false; cancelAnimationFrame(snowRaf); ids.aur.stopAurora();
+    [ids.aur,ids.snow,ids.land,ids.gar,ids.defs,ids.fly].concat(ids.extra,ids.tree||[]).forEach(function(n){ n.remove(); }); ids={};
+  }
+}
+
+/* ---------- countdown ---------- */
+var count=el('a','ny-count'); count.href='#newyear';
+document.querySelector('.hero .cta').insertAdjacentElement('afterend',count);
+var foot=el('p','ny-foot'), fb=document.querySelector('.foot-bottom'); fb.parentNode.insertBefore(foot,fb);
 function tick(){
   var ms=target-Date.now();
-  if(ms<=0){ box.innerHTML='<b>С Новым годом!</b>'; return; }
-  var s=Math.floor(ms/1000), d=Math.floor(s/86400);
-  box.innerHTML='<span>До Нового года</span><b>'+(d?d+' '+plural(d,'день','дня','дней')+' ':'')+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+'</b>';
+  if(ms<=0){ count.innerHTML='<b>С Новым годом!</b><span>Что на небе в '+year+' году</span>'; foot.textContent='С Новым '+year+' годом! Ясного неба.'; return; }
+  var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s/3600)%24, m=Math.floor(s/60)%60, sec=s%60, p=function(x){ return (x<10?'0':'')+x; };
+  count.innerHTML='<span>До Нового года</span><b>'+(d?d+' '+plural(d,'день','дня','дней')+' ':'')+p(h)+':'+p(m)+':'+p(sec)+'</b>';
+  foot.textContent='С наступающим '+year+' годом! Ясного неба.';
 }
-tick(); box.hidden=false; setInterval(tick,1000);
+tick(); setInterval(tick,1000);
+
+/* ---------- New Year sky for the chosen place ---------- */
+var sec=el('section','block');
+sec.id='newyear';
+sec.innerHTML='<div class="wrap"><div class="ny-head"><div class="s-head"><span class="eyebrow">Новый год</span><h2>Небо новогодней ночи</h2><p>Что будет над вашим городом ровно в полночь и чем начнётся астрономический '+year+' год.</p></div><div id="nyTree"></div></div>'+
+  '<div class="ny-grid"><div class="panel"><h3>В полночь, <span class="js-locname"></span></h3><p class="muted" id="nyMoon"></p><ul class="ny-list" id="nySky"></ul>'+
+  '<div class="ny-actions"><button type="button" class="btn primary" id="nyMap">Звёздная карта этой ночи</button><button type="button" class="linkbtn" id="nyOff"></button></div></div>'+
+  '<div class="panel"><h3>Начало '+year+' года</h3><ul class="ny-list" id="nyEvents"></ul><a class="more" href="#events">Весь календарь <span aria-hidden="true">→</span></a></div></div></div>';
+hero.insertAdjacentElement('afterend',sec);
+var RU={Moon:'Луна',Mercury:'Меркурий',Venus:'Венера',Mars:'Марс',Jupiter:'Юпитер',Saturn:'Сатурн'};
+var FIXED=[['Сириус',6.7525,-16.716],['Бетельгейзе',5.9195,7.407],['Капелла',5.2782,45.998],['Плеяды',3.7914,24.105]];
+function renderSky(){
+  var l=S.loc(), o=new A.Observer(l.lat,l.lon,0), rows=[];
+  Object.keys(RU).forEach(function(b){
+    var eq=A.Equator(A.Body[b],target,o,true,true), h=A.Horizon(target,o,eq.ra,eq.dec,null);
+    if(h.altitude>3) rows.push([h.altitude,'<b>'+RU[b]+'</b><span>'+dirOf(h.azimuth)+', '+Math.round(h.altitude)+'°</span>']);
+  });
+  FIXED.forEach(function(f){
+    var h=A.Horizon(target,o,f[1],f[2],null);
+    if(h.altitude>8) rows.push([h.altitude-90,f[0]+'<span>'+dirOf(h.azimuth)+', '+Math.round(h.altitude)+'°</span>']);
+  });
+  rows.sort(function(a,b){ return b[0]-a[0]; });
+  document.getElementById('nySky').innerHTML=rows.map(function(r){ return '<li>'+r[1]+'</li>'; }).join('')||'<li>Над горизонтом нет ярких объектов</li>';
+  var ill=Math.round(A.Illumination(A.Body.Moon,target).phase_fraction*100);
+  document.getElementById('nyMoon').textContent='Луна освещена на '+ill+' %. '+(ill>70?'Яркая Луна немного скроет слабые звёзды.':ill<25?'Тёмная ночь: хорошо видны даже слабые звёзды.':'Яркие звёзды и планеты будут видны хорошо.');
+}
+function renderEvents(){
+  var start=new Date(year,0,1), ev=[], add=function(fn){ try{ var e=fn(); if(e) ev.push(e); }catch(e){} };
+  add(function(){ var a=A.SearchPlanetApsis(A.Body.Earth,start); return [a.time.date,'Земля ближе всего к Солнцу']; });
+  add(function(){ var d=new Date(year,0,3,12); return [d,'Звездопад Квадрантиды, ночь на 4 января, Луна освещена на '+Math.round(A.Illumination(A.Body.Moon,d).phase_fraction*100)+' %']; });
+  add(function(){ return [A.SearchMoonPhase(0,start,40).date,'Новолуние: самые тёмные ночи']; });
+  add(function(){ return [A.SearchMoonPhase(180,start,40).date,'Первое полнолуние года']; });
+  add(function(){ return [A.SearchRelativeLongitude(A.Body.Mars,0,start).date,'Марс в противостоянии: виден всю ночь']; });
+  add(function(){ return [A.SearchRelativeLongitude(A.Body.Jupiter,0,start).date,'Юпитер в противостоянии']; });
+  add(function(){ return [A.SearchGlobalSolarEclipse(start).peak.date,'Солнечное затмение']; });
+  add(function(){ return [A.SearchLunarEclipse(start).peak.date,'Лунное затмение']; });
+  ev.sort(function(a,b){ return a[0]-b[0]; });
+  document.getElementById('nyEvents').innerHTML=ev.slice(0,8).map(function(e){ return '<li><b>'+dmy(e[0])+'</b><span>'+e[1]+'</span></li>'; }).join('');
+}
+function offLabel(){ document.getElementById('nyOff').textContent=root.classList.contains('ny')?'Выключить украшения':'Включить украшения'; }
+document.getElementById('nyOff').addEventListener('click',function(){ var on=!root.classList.contains('ny'); S.store('ny.off',on?'0':'1'); decorate(on); offLabel(); });
+document.getElementById('nyMap').addEventListener('click',function(){ window.StarMap.preset({date:year+'-01-01',time:'00:00',title:'Новогодняя ночь '+year,theme:'newyear'}); });
+document.querySelectorAll('#newyear .js-locname').forEach(function(n){ n.textContent=S.locLabel(); });
+renderSky(); renderEvents(); S.onLoc(renderSky);
+S.addSearch([{t:'Небо новогодней ночи',sub:'Что будет видно в полночь',g:'Разделы',k:'новый год праздник',act:function(){ S.goTo('newyear'); }}]);
+decorate(S.load('ny.off')!=='1'); offLabel();
+})();
+
+/* 2.2: distance formatting shared by the planetarium card and the bright-dot helper */
+(function(S){
+function plural(n,a,b,c){ var m=n%100,k=n%10; return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c; }
+function num(x,d){ return x.toLocaleString('ru-RU',{maximumFractionDigits:d||0,minimumFractionDigits:0}); }
+function sig2(x){ var p=Math.pow(10,Math.floor(Math.log10(x))-1); return Math.round(x/p)*p; }
+S.fmtLy=function(ly){
+  if(!(ly>0)) return '';
+  if(ly>=1e9) return num(ly/1e9,1)+' млрд св. лет';
+  if(ly>=1e6) return num(ly/1e6,ly<1e7?1:0)+' млн св. лет';
+  if(ly<100){ var r=Math.round(ly*10)/10; return num(r,1)+(r%1?' св. года':' '+plural(r,'св. год','св. года','св. лет')); }
+  var n=ly>=1000?sig2(ly):Math.round(ly); return (ly>=1000?'≈ ':'')+num(n)+' '+plural(n,'св. год','св. года','св. лет');
+};
+S.fmtKm=function(km){
+  if(km>=1e9) return num(Math.round(km/1e8)/10,1)+' млрд км';
+  if(km>=1e6) return num(Math.round(km/1e6))+' млн км';
+  return num(Math.round(km/1000))+' тыс. км';
+};
+S.fmtLight=function(sec){
+  if(sec<60) return num(Math.round(sec*10)/10,1)+' с';
+  var m=Math.floor(sec/60), h=Math.floor(m/60);
+  if(h) return h+' ч '+(m%60)+' мин';
+  return m+' мин'+(sec%60>=1&&m<20?' '+Math.round(sec%60)+' с':'');
+};
+})(window.Site);
+
+/* ---------- 2.2: the moment to plan for: now, or when it gets dark ---------- */
+window.Site.skyMoment=function(){
+  var A=window.Astronomy, L=window.Site.loc(), obs=new A.Observer(L.lat,L.lon,0), now=new Date();
+  var eq=A.Equator('Sun',now,obs,true,true), h=A.Horizon(now,obs,eq.ra,eq.dec,'normal');
+  if(h.altitude<-7) return {t:now,obs:obs,now:true};
+  var r=null; try{ r=A.SearchAltitude('Sun',obs,-1,now,1.2,-9); }catch(e){}
+  return {t:r?r.date:now,obs:obs,now:!r};
+};
+
+/* ---------- 2.2: guided tour of tonight's sky in the planetarium ---------- */
+(function(){
+var A=window.Astronomy, S=window.Site, $=function(s){ return document.getElementById(s); };
+var bar=$('plTrip'), go=$('plTripGo');
+if(!bar||!go) return;
+if(!A){ go.parentNode.hidden=true; return; }
+var PLN=[['Moon','Луна','Ближайшее к нам небесное тело. В бинокль видны кратеры у границы света и тени.'],
+  ['Venus','Венера','Самая яркая планета. В бинокль видно, что у неё бывают фазы, как у Луны.'],
+  ['Jupiter','Юпитер','Самая большая планета. В бинокль рядом видны до четырёх спутников.'],
+  ['Mars','Марс','Красная планета: цвет заметен даже без бинокля.'],
+  ['Saturn','Сатурн','Планета с кольцами. Кольца видно в небольшой телескоп.'],
+  ['Mercury','Меркурий','Ближайшая к Солнцу планета. Её трудно поймать: она всегда низко над горизонтом.']];
+/* showpieces: id for the search, name, RA and Dec (J2000, degrees), note */
+var SHOW=[['M45','Плеяды',56.75,24.12,'Семь Сестёр. Без бинокля видно 6–7 звёзд, в бинокль — десятки.'],
+  ['M31','Галактика Андромеды',10.68,41.27,'Самый далёкий объект, который видно без телескопа: 2,5 млн световых лет.'],
+  ['M42','Туманность Ориона',83.82,-5.39,'Звёздная колыбель: здесь рождаются звёзды. Видна в бинокль как светлое облачко.'],
+  ['NGC 869','Двойное скопление в Персее',34.75,57.13,'Два звёздных скопления рядом. В бинокль одно из самых красивых мест неба.'],
+  ['M44','Ясли',130.1,19.67,'Большое скопление в Раке. В бинокль — рой звёзд.'],
+  ['M13','Шаровое скопление в Геркулесе',250.42,36.46,'Сотни тысяч звёзд в одном шаре. В бинокль видно туманное пятнышко.'],
+  ['M57','Туманность Кольцо',283.4,33.03,'Оболочка, которую сбросила умирающая звезда. Нужен телескоп.'],
+  ['M27','Туманность Гантель',299.9,22.72,'Яркая планетарная туманность, видна в бинокль.'],
+  ['M8','Туманность Лагуна',270.9,-24.38,'Яркая туманность в Стрельце, у самого горизонта.'],
+  ['M81','Галактика Боде',148.89,69.07,'Спиральная галактика рядом с Большой Медведицей.'],
+  ['M35','Скопление M35',92.25,24.33,'Россыпь звёзд у ног Близнецов.'],
+  ['M33','Галактика Треугольника',23.46,30.66,'Соседка нашей Галактики. Нужно очень тёмное небо.']];
+var stops=[], k=0, when=null;
+function hor(m,ra,dec){ return A.Horizon(m.t,m.obs,ra,dec,'normal'); }
+function build(){
+  var m=S.skyMoment(), out=[], pl=[];
+  when=m.now?null:m.t.getTime();
+  PLN.forEach(function(p){
+    try{
+      var eq=A.Equator(p[0],m.t,m.obs,true,true), h=hor(m,eq.ra,eq.dec), mag=A.Illumination(p[0],m.t).mag;
+      if(h.altitude>(p[0]==='Moon'?3:8)&&(p[0]==='Moon'||mag<2)) pl.push({q:p[1],name:p[1],note:p[2],mag:mag});
+    }catch(e){}
+  });
+  pl.sort(function(a,b){ return a.mag-b.mag; });
+  out=out.concat(pl.slice(0,3));
+  var stars=(S.brightStars||[]).map(function(s){ return {s:s,h:hor(m,s[1]/15,s[2])}; }).filter(function(x){ return x.h.altitude>15; }).slice(0,2);
+  stars.forEach(function(x){ out.push({q:x.s[0],name:x.s[0],note:'Одна из самых ярких звёзд неба. До неё '+S.fmtLy(x.s[4])+'.'}); });
+  var n=0;
+  SHOW.forEach(function(d){ if(n>=3||out.length>=7) return; if(hor(m,d[2]/15,d[3]).altitude>20){ out.push({q:d[0],name:d[1],note:d[4]}); n++; } });
+  return {list:out.slice(0,7),m:m};
+}
+function step(i){
+  k=(i+stops.length)%stops.length; var s=stops[k];
+  $('plTripN').textContent='Экскурсия · '+(k+1)+' из '+stops.length+(when?' · когда стемнеет':'');
+  $('plTripName').textContent=s.name; $('plTripNote').textContent=s.note;
+  if(window.PL) window.PL.show({name:s.q,time:when});
+}
+go.addEventListener('click',function(){
+  var r=build(); stops=r.list;
+  if(!stops.length){ S.toast('Сейчас над горизонтом мало ярких объектов. Попробуйте позже вечером.'); return; }
+  if(window.PL&&window.PL.trainer) window.PL.trainer(false);
+  bar.hidden=false; bar.parentNode.classList.add('trip-on'); S.goTo('planetarium'); step(0);
+});
+$('plTripNext').addEventListener('click',function(){ step(k+1); });
+$('plTripPrev').addEventListener('click',function(){ step(k-1); });
+$('plTripX').addEventListener('click',function(){ bar.hidden=true; bar.parentNode.classList.remove('trip-on'); });
+$('plQuizGo').addEventListener('click',function(){ bar.hidden=true; bar.parentNode.classList.remove('trip-on'); if(window.PL&&window.PL.trainer){ S.goTo('planetarium'); window.PL.trainer(true); } });
+})();
+
+/* ---------- 2.2: meteor counter ---------- */
+(function(){
+var S=window.Site, $=function(s){ return document.getElementById(s); }, box=$('mc');
+if(!box) return;
+var SHOWERS=[['Квадрантиды',1,3],['Лириды',4,22],['Эта-Аквариды',5,6],['Персеиды',8,12],['Ориониды',10,21],['Леониды',11,17],['Геминиды',12,14],['Урсиды',12,22]];
+var st=S.loadJSON('meteor.run',null), timer=null, lock=null;
+if(!st||typeof st.n!=='number') st={n:0,acc:0,t0:0,run:false,sh:''};
+function near(){
+  var now=new Date(), best=null, bd=1e9;
+  SHOWERS.forEach(function(s){ for(var y=now.getFullYear()-1;y<=now.getFullYear()+1;y++){ var d=Math.abs(new Date(y,s[1]-1,s[2])-now)/864e5; if(d<bd){ bd=d; best=s[0]; } } });
+  return bd<=10?best:'';
+}
+$('mcShower').innerHTML=SHOWERS.map(function(s){ return '<option>'+s[0]+'</option>'; }).join('')+'<option value="">Без потока, просто считаю</option>';
+$('mcShower').value=st.sh||near();
+function elapsed(){ return st.acc+(st.run?Date.now()-st.t0:0); }
+function save(){ S.store('meteor.run',JSON.stringify(st)); }
+function clock(ms){ var m=Math.floor(ms/60000), h=Math.floor(m/60); return h?h+':'+(m%60<10?'0':'')+(m%60)+' ч':m+':'+('0'+Math.floor(ms/1000)%60).slice(-2); }
+function rate(){ var h=elapsed()/36e5; return h>=1/12?Math.round(st.n/h):null; }
+function draw(){
+  $('mcN').textContent=st.n; $('mcTime').textContent=clock(elapsed());
+  var r=rate(); $('mcRate').textContent=r==null?'—':r;
+  $('mcStart').textContent=st.run?'Пауза':(st.acc?'Продолжить':'Старт');
+}
+function wake(on){
+  try{
+    if(on&&navigator.wakeLock&&!lock) navigator.wakeLock.request('screen').then(function(l){ lock=l; l.addEventListener('release',function(){ lock=null; }); }).catch(function(){});
+    if(!on&&lock){ lock.release(); lock=null; }
+  }catch(e){}
+}
+function run(on){
+  if(on===st.run) return;
+  if(on){ st.t0=Date.now(); st.run=true; timer=setInterval(draw,1000); }
+  else { st.acc=elapsed(); st.run=false; clearInterval(timer); }
+  wake(on); save(); draw();
+}
+$('mcHit').addEventListener('click',function(){
+  if(!st.run) run(true);
+  st.n++; save(); draw();
+  if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){}
+  var b=this; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },140);
+});
+$('mcStart').addEventListener('click',function(){ run(!st.run); });
+$('mcUndo').addEventListener('click',function(){ if(st.n>0){ st.n--; save(); draw(); } });
+$('mcShower').addEventListener('change',function(){ st.sh=this.value; save(); });
+$('mcReset').addEventListener('click',function(){
+  if(st.n&&!window.confirm('Обнулить счёт?')) return;
+  run(false); st={n:0,acc:0,t0:0,run:false,sh:$('mcShower').value}; save(); draw();
+});
+$('mcSave').addEventListener('click',function(){
+  if(!st.n){ S.toast('Пока не насчитано ни одного метеора'); return; }
+  var d=new Date(Date.now()-6*36e5), pad=function(x){ return (x<10?'0':'')+x; }, ms=elapsed(), r=rate(), sh=$('mcShower').value;
+  var mins=Math.max(1,Math.round(ms/60000)), dur=(mins>=60?Math.floor(mins/60)+' ч ':'')+(mins%60?mins%60+' мин':'');
+  var notes=S.loadJSON('diary.notes',[]); if(!Array.isArray(notes)) notes=[];
+  notes.push({id:'mc'+Date.now(),d:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),o:sh?'Метеоры: '+sh:'Метеоры',t:'Глазами',
+    n:'Насчитано '+st.n+' '+S.plural(st.n,['метеор','метеора','метеоров'])+' за '+dur.trim()+(r!=null?', примерно '+r+' в час':'')+'. Счётчик метеоров на сайте.'});
+  S.store('diary.notes',JSON.stringify(notes));
+  document.dispatchEvent(new Event('diary:changed'));
+  S.toast('Записано в дневник наблюдений');
+});
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&st.run) wake(true); });
+if(st.run){ timer=setInterval(draw,1000); wake(true); }
+draw();
+})();
+
+/* ---------- 2.2: when the planets are visible over the coming year ---------- */
+(function(){
+var A=window.Astronomy, S=window.Site, box=document.getElementById('pv'), out=document.getElementById('pvBody');
+if(!box) return;
+if(!A){ out.innerHTML='<p class="muted">Расчёт положений не загрузился.</p>'; return; }
+var PL=[['Mercury','Меркурий'],['Venus','Венера'],['Mars','Марс'],['Jupiter','Юпитер'],['Saturn','Сатурн']];
+var WHEN={e:'вечером',m:'утром',n:'ночью',a:'всю ночь'};
+var MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'], STEP=4, N=92, DAY=864e5;
+function alt(b,t,o){ var eq=A.Equator(b,t,o,true,true); return A.Horizon(t,o,eq.ra,eq.dec,'normal').altitude; }
+function compute(){
+  var L=S.loc(), o=new A.Observer(L.lat,L.lon,0), t0=new Date(); t0.setHours(12,0,0,0);
+  var cols=[];
+  for(var i=0;i<N;i++){
+    var noon=new Date(t0.getTime()+i*STEP*DAY), ss=null, sr=null;
+    try{ ss=A.SearchRiseSet('Sun',o,-1,noon,1); }catch(e){}
+    try{ sr=A.SearchRiseSet('Sun',o,+1,noon,1.5); }catch(e){}
+    var ev=ss&&new Date(ss.date.getTime()+45*60000), mo=sr&&new Date(sr.date.getTime()-45*60000), c=[], ts=[];
+    if(ev&&mo&&mo>ev) for(var q=0;q<5;q++) ts.push(new Date(ev.getTime()+(mo-ev)*q/4));
+    PL.forEach(function(p){
+      if(!ts.length){ c.push(''); return; }
+      if(p[0]==='Mercury'&&A.Illumination(p[0],ts[0]).mag>1.2){ c.push(''); return; }
+      var v=ts.map(function(t){ return alt(p[0],t,o)>=7; }), n=v.filter(Boolean).length;
+      c.push(n>=4?'a':(v[0]||v[1])&&!v[4]?'e':(v[4]||v[3])&&!v[0]?'m':n?'n':'');
+    });
+    cols.push({t:noon,c:c});
+  }
+  return cols;
+}
+function runs(cols,j){
+  var r=[], cur=null;
+  cols.forEach(function(x,i){ var v=x.c[j]; if(v&&cur&&cur.v===v) cur.b=i; else if(v){ cur={v:v,a:i,b:i}; r.push(cur); } else cur=null; });
+  return r.filter(function(x){ return x.b>x.a||x.a===0; });
+}
+function mon(t){ return MON[t.getMonth()]; }
+var GEN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'], PREP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+function span(cols,r){
+  var a=cols[r.a].t, b=cols[r.b].t, yr=(r.a*STEP>300)?' '+a.getFullYear():'';
+  if(r.a===0) return r.b===cols.length-1?'весь год':'до '+GEN[b.getMonth()];
+  return (a.getMonth()===b.getMonth()?'в '+PREP[a.getMonth()]:mon(a)+'–'+mon(b))+yr;
+}
+function render(){
+  var cols=compute(), t0=cols[0].t, html='<div class="pv"><span></span><div class="pv-months">';
+  for(var m=0;m<12;m++){ html+='<span>'+MON[(t0.getMonth()+m)%12]+'</span>'; }
+  html+='</div>';
+  var sum=[];
+  PL.forEach(function(p,j){
+    html+='<span class="pv-name">'+p[1]+'</span><div class="pv-row" role="img" aria-label="'+p[1]+': видимость по месяцам">'+cols.map(function(x){ var v=x.c[j]; return v?'<i class="'+v+'"></i>':'<i></i>'; }).join('')+'</div>';
+    var fem=p[0]==='Venus', now=cols[0].c[j], rs=runs(cols,j);
+    var head=now?'сейчас '+(fem?'видна ':'виден ')+WHEN[now]+'. ':'сейчас '+(fem?'не видна':'не виден')+'. ';
+    var list=rs.filter(function(r){ return r.a>0; }).slice(0,3).map(function(r){ return WHEN[r.v]+' '+span(cols,r); });
+    if(now&&rs.length&&rs[0].a===0&&rs[0].b<cols.length-1) head=head.replace(/\. $/,' '+span(cols,rs[0])+'. ');
+    sum.push('<li><b>'+p[1]+'</b>: '+head+(list.length?'Дальше: '+list.join('; ')+'.':(now?'':'В ближайший год слишком близко к Солнцу.'))+'</li>');
+  });
+  html+='</div><ul class="pv-sum">'+sum.join('')+'</ul>';
+  out.innerHTML=html;
+}
+var done=false;
+function go(){ if(done) return; done=true; setTimeout(function(){ try{ render(); }catch(e){ out.innerHTML='<p class="muted">Не получилось посчитать видимость планет.</p>'; } },30); }
+if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); go(); } },{rootMargin:'600px'}); io.observe(box); } else go();
+S.onLoc(function(){ if(done){ done=false; go(); } });
+})();
+
+/* ---------- 2.2: the Sun today, pictures from NASA SDO ---------- */
+(function(){
+var box=document.getElementById('sunToday'); if(!box) return;
+var imgs=box.querySelectorAll('img'), failed=0;
+[].forEach.call(imgs,function(im){ im.addEventListener('error',function(){ im.closest('figure').hidden=true; if(++failed===imgs.length) document.getElementById('sunNote').textContent='Снимки NASA SDO сейчас не загрузились. Попробуйте позже.'; }); });
+})();
+
+/* ---------- 2.3: shared helpers for pictures made on the page ---------- */
+window.Site.canvasFile=function(cv,name,share){
+  cv.toBlob(function(b){
+    if(!b){ window.Site.toast('Не удалось сохранить картинку'); return; }
+    if(share&&navigator.share){ navigator.share({files:[new File([b],name,{type:'image/png'})]}).catch(function(){}); return; }
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },5000);
+  },'image/png');
+};
+window.Site.canShareFiles=function(){ try{ return !!(window.File&&navigator.canShare&&navigator.canShare({files:[new File([''],'t.png',{type:'image/png'})]})); }catch(e){ return false; } };
+window.Site.fontsReady=function(list){ return document.fonts&&document.fonts.load?Promise.all(list.map(function(f){ return document.fonts.load(f,'АБВ 2027'); })).catch(function(){}):Promise.resolve(); };
+function wrapText(ctx,text,maxw){
+  var words=String(text).split(' '), lines=[], line='';
+  words.forEach(function(w){ var t=line?line+' '+w:w; if(ctx.measureText(t).width>maxw&&line){ lines.push(line); line=w; } else line=t; });
+  if(line) lines.push(line); return lines;
+}
+function starBg(ctx,W,H,n,seed,col){
+  var x=seed||7; function rnd(){ x=(x*16807)%2147483647; return x/2147483647; }
+  for(var i=0;i<n;i++){ var r=rnd()<0.06?2.6:0.6+rnd()*1.4; ctx.globalAlpha=0.25+rnd()*0.6; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(rnd()*W,rnd()*H,r,0,6.2832); ctx.fill(); }
+  ctx.globalAlpha=1;
+}
+var FT='"Cormorant","Cormorant Garamond",Georgia,serif', FX='"Golos Text",system-ui,sans-serif', SITE_URL='vzidkov527-ctrl.github.io';
+
+/* ---------- 2.3: my space year, a picture from the diary ---------- */
+(function(){
+var S=window.Site, box=document.getElementById('yr'); if(!box) return;
+var cv=document.getElementById('yrCanvas'), ctx=cv.getContext('2d');
+var now=new Date(), Y=now.getMonth()===0?now.getFullYear()-1:now.getFullYear();
+document.getElementById('yrT').textContent='Мой космический '+Y;
+function stats(){
+  var D=S.diary; if(!D) return null;
+  var seen=D.seen(), notes=D.notes(), pre=String(Y), names={}, objs=[], nights={}, first=null, meteors=0, fav={};
+  D.all.forEach(function(it){ names[it.id]=it.name; });
+  Object.keys(seen).forEach(function(id){ var d=seen[id].d; if(d.indexOf(pre)===0){ objs.push({n:names[id],d:d}); nights[d]=1; if(!first||d<first.d) first={d:d,o:names[id]}; } });
+  notes.forEach(function(n){ if(n.d.indexOf(pre)!==0) return; nights[n.d]=1; if(!first||n.d<first.d) first={d:n.d,o:n.o}; var m=/Насчитано (\d+)/.exec(n.n||''); if(m) meteors+=+m[1]; else fav[n.o]=(fav[n.o]||0)+1; });
+  objs.sort(function(a,b){ return a.d<b.d?-1:1; });
+  var favName=Object.keys(fav).sort(function(a,b){ return fav[b]-fav[a]; })[0]||'';
+  var ach=D.ach.filter(function(a){ return a[2](seen); }).length;
+  return {objs:objs,nights:Object.keys(nights).length,notes:notes.filter(function(n){ return n.d.indexOf(pre)===0; }).length,first:first,meteors:meteors,fav:favName,ach:ach,achN:D.ach.length};
+}
+function ruDate(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}); }
+function draw(){
+  var st=stats(), W=1080, H=1350;
+  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0b1030'); g.addColorStop(1,'#05060f'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  starBg(ctx,W,H,420,Y,'#ffffff');
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#f2e9d6'; ctx.font='600 66px '+FT; ctx.fillText('Мой космический',80,150);
+  ctx.fillStyle='#f1c56f'; ctx.font='600 190px '+FT; ctx.fillText(String(Y),74,330);
+  if(!st||(!st.objs.length&&!st.notes)){
+    ctx.fillStyle='#d8dcef'; ctx.font='400 40px '+FX;
+    wrapText(ctx,'Пока в дневнике нет записей за этот год. Отмечайте, что видели на небе, — и здесь появятся ваши итоги.',920).forEach(function(l,i){ ctx.fillText(l,80,450+i*56); });
+  } else {
+    var tiles=[[st.objs.length,'объектов на небе'],[st.nights,'ночей наблюдений'],[st.notes,'записей в дневнике'],[st.meteors||st.ach,st.meteors?'метеоров насчитано':'достижений из '+st.achN]];
+    tiles.forEach(function(t,i){
+      var x=80+(i%2)*470, y=400+Math.floor(i/2)*230;
+      ctx.fillStyle='rgba(255,255,255,0.06)'; ctx.strokeStyle='rgba(241,197,111,0.35)'; ctx.lineWidth=2;
+      ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,450,200,24); else ctx.rect(x,y,450,200); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#ffffff'; ctx.font='600 96px '+FX; ctx.fillText(String(t[0]),x+34,y+112);
+      ctx.fillStyle='#b9c0dc'; ctx.font='500 32px '+FX; ctx.fillText(t[1],x+34,y+162);
+    });
+    var y=920;
+    if(st.objs.length){
+      ctx.fillStyle='#f1c56f'; ctx.font='600 30px '+FX; ctx.fillText('ЧТО УДАЛОСЬ УВИДЕТЬ',80,y); y+=50;
+      ctx.fillStyle='#e7e9f5'; ctx.font='400 36px '+FX;
+      var list=st.objs.map(function(o){ return o.n; }); var txt=list.slice(0,12).join(' · ')+(list.length>12?' и ещё '+(list.length-12):'');
+      wrapText(ctx,txt,920).slice(0,4).forEach(function(l){ ctx.fillText(l,80,y); y+=50; });
+      y+=20;
+    }
+    if(st.first){ ctx.fillStyle='#b9c0dc'; ctx.font='400 32px '+FX; ctx.fillText('Первое наблюдение: '+ruDate(st.first.d)+' — '+st.first.o,80,Math.min(y,1210)); }
+  }
+  ctx.fillStyle='rgba(241,197,111,0.9)'; ctx.font='500 30px '+FX; ctx.fillText(SITE_URL,80,1290);
+  ctx.fillStyle='rgba(185,192,220,0.8)'; ctx.textAlign='right'; ctx.fillText('Космос ближе, чем кажется',1000,1290); ctx.textAlign='left';
+}
+function go(){ S.fontsReady(['600 66px Cormorant','600 96px "Golos Text"','400 36px "Golos Text"']).then(draw); }
+if(S.canShareFiles()) document.getElementById('yrShare').hidden=false;
+document.getElementById('yrSave').addEventListener('click',function(){ S.canvasFile(cv,'kosmos-itogi-'+Y+'.png'); });
+document.getElementById('yrShare').addEventListener('click',function(){ S.canvasFile(cv,'kosmos-itogi-'+Y+'.png',true); });
+document.addEventListener('diary:changed',function(){ setTimeout(go,50); });
+document.getElementById('diary').addEventListener('change',function(){ setTimeout(go,50); });
+document.getElementById('diary').addEventListener('submit',function(){ setTimeout(go,80); });
+if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); go(); } },{rootMargin:'400px'}); io.observe(box); } else go();
+})();
+
+/* ---------- 2.3: astronomical calendar poster for a whole year ---------- */
+(function(){
+var S=window.Site, A=window.Astronomy, box=document.getElementById('cp'); if(!box) return;
+if(!A){ box.hidden=true; return; }
+var cv=document.getElementById('cpCanvas'), ctx=cv.getContext('2d'), W=2480, H=3508;
+var MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var SHOWERS=[['Квадрантиды',1,3],['Лириды',4,22],['Эта-Аквариды',5,6],['Персеиды',8,12],['Дракониды',10,8],['Ориониды',10,21],['Леониды',11,17],['Геминиды',12,14],['Урсиды',12,22]];
+var OPP=[['Mars','Марс'],['Jupiter','Юпитер'],['Saturn','Сатурн'],['Uranus','Уран'],['Neptune','Нептун']];
+var THEMES={night:{bg:'#0a0d1c',box:'rgba(255,255,255,0.045)',line:'rgba(241,197,111,0.3)',ink:'#f2e9d6',text:'#d9ddef',muted:'#9aa3c4',accent:'#f1c56f',stars:true},
+            paper:{bg:'#fbf7ee',box:'rgba(60,50,30,0.04)',line:'rgba(60,50,30,0.25)',ink:'#2a2418',text:'#2f2a20',muted:'#6d6455',accent:'#8f6200',stars:false}};
+var KCOL={ecl:'#f08a7a',met:'#7fd0ff',opp:'#f1c56f',season:'#9fd8a8',elong:'#d0b0ff'};
+var yearSel=document.getElementById('cpYear'), now=new Date(), y0=now.getFullYear();
+[y0,y0+1].forEach(function(y){ var o=document.createElement('option'); o.value=y; o.textContent=y; yearSel.appendChild(o); });
+yearSel.value=now.getMonth()>=9?y0+1:y0;
+function alt(body,t,obs){ var eq=A.Equator(body,t,obs,true,true); return A.Horizon(t,obs,eq.ra,eq.dec,'normal').altitude; }
+function events(Y){
+  var L=S.loc(), obs=new A.Observer(L.lat,L.lon,0), a=new Date(Y,0,1), b=new Date(Y+1,0,1), ev=[], moon=[], i;
+  function add(d,k,t){ if(d>=a&&d<b) ev.push({d:d,k:k,t:t}); }
+  try{ var q=A.SearchMoonQuarter(a); for(i=0;i<60&&q.time.date<b;i++){ if(q.quarter===0||q.quarter===2) moon.push({d:q.time.date,full:q.quarter===2}); q=A.NextMoonQuarter(q); } }catch(e){}
+  try{ var le=A.SearchLunarEclipse(a); for(i=0;i<6&&le.peak.date<b;i++){
+    var vis=alt('Moon',le.peak.date,obs)>0, kind={penumbral:'Полутеневое',partial:'Частное',total:'Полное'}[le.kind]||'';
+    add(le.peak.date,'ecl',kind+' лунное затмение'+(vis?', видно у вас':', у вас не видно')); le=A.NextLunarEclipse(le.peak); } }catch(e){}
+  try{ var ge=A.SearchGlobalSolarEclipse(a); for(i=0;i<6&&ge.peak.date<b;i++){
+    var kind2={partial:'Частное',annular:'Кольцеобразное',total:'Полное',hybrid:'Гибридное'}[ge.kind]||'';
+    var loc=null; try{ loc=A.SearchLocalSolarEclipse(new Date(ge.peak.date.getTime()-2*864e5),obs); }catch(e){}
+    var lv=loc&&Math.abs(loc.peak.time.date-ge.peak.date)<2*864e5&&loc.peak.altitude>0;
+    add(ge.peak.date,'ecl',kind2+' солнечное затмение'+(lv?', у вас закрыто '+Math.round(loc.obscuration*100)+' % Солнца':', у вас не видно')); ge=A.NextGlobalSolarEclipse(ge.peak); } }catch(e){}
+  SHOWERS.forEach(function(s){ add(new Date(Y,s[1]-1,s[2],22),'met','Звездопад '+s[0]); });
+  OPP.forEach(function(p){ try{ var t=A.SearchRelativeLongitude(p[0],0,a); if(t) add(t.date,'opp',p[1]+' в противостоянии — виден всю ночь'); }catch(e){} });
+  ['Venus','Mercury'].forEach(function(p){ try{ var t=a; for(i=0;i<8;i++){ var e=A.SearchMaxElongation(p,t); if(e.time.date>=b) break; if(p==='Venus'||e.elongation>20) add(e.time.date,'elong',(p==='Venus'?'Венера лучше всего видна ':'Меркурий лучше всего виден ')+(e.visibility==='evening'?'вечером':'утром')); t=new Date(e.time.date.getTime()+10*864e5); } }catch(e){} });
+  try{ var se=A.Seasons(Y); add(se.mar_equinox.date,'season','Весеннее равноденствие'); add(se.jun_solstice.date,'season','Летнее солнцестояние, самый длинный день'); add(se.sep_equinox.date,'season','Осеннее равноденствие'); add(se.dec_solstice.date,'season','Зимнее солнцестояние, самый короткий день'); }catch(e){}
+  ev.sort(function(x,y){ return x.d-y.d; });
+  return {ev:ev,moon:moon};
+}
+function draw(){
+  var Y=+yearSel.value, T=THEMES[document.getElementById('cpTheme').value]||THEMES.night, data=events(Y);
+  ctx.fillStyle=T.bg; ctx.fillRect(0,0,W,H);
+  if(T.stars) starBg(ctx,W,H,900,Y,'#ffffff');
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  ctx.fillStyle=T.ink; ctx.font='600 120px '+FT; ctx.fillText('Астрономический календарь',140,260);
+  ctx.fillStyle=T.accent; ctx.font='600 230px '+FT; ctx.textAlign='right'; ctx.fillText(String(Y),W-140,300); ctx.textAlign='left';
+  ctx.fillStyle=T.muted; ctx.font='400 46px '+FX; ctx.fillText('для места: '+S.locLabel()+' · время местное',144,350);
+  var top=430, bot=H-260, cols=3, rows=4, gap=50, bw=(W-280-gap*(cols-1))/cols, bh=(bot-top-gap*(rows-1))/rows;
+  for(var m=0;m<12;m++){
+    var x=140+(m%cols)*(bw+gap), y=top+Math.floor(m/cols)*(bh+gap);
+    ctx.fillStyle=T.box; ctx.strokeStyle=T.line; ctx.lineWidth=3; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,bw,bh,28); else ctx.rect(x,y,bw,bh); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=T.ink; ctx.font='600 76px '+FT; ctx.fillText(MON[m],x+40,y+92);
+    var mm=data.moon.filter(function(o){ return o.d.getMonth()===m; });
+    ctx.font='500 38px '+FX; ctx.fillStyle=T.muted;
+    var ml=mm.map(function(o){ return (o.full?'● ':'○ ')+o.d.getDate(); }).join('   ');
+    ctx.fillText(ml,x+40,y+146);
+    var yy=y+206, lh=50, maxw=bw-186;
+    data.ev.filter(function(e){ return e.d.getMonth()===m; }).forEach(function(e){
+      if(yy>y+bh-30) return;
+      ctx.fillStyle=KCOL[e.k]||T.accent; ctx.beginPath(); ctx.arc(x+52,yy-13,10,0,6.2832); ctx.fill();
+      ctx.fillStyle=T.ink; ctx.font='600 40px '+FX; ctx.fillText(String(e.d.getDate()),x+74,yy);
+      ctx.fillStyle=T.text; ctx.font='400 39px '+FX;
+      wrapText(ctx,e.t,maxw).forEach(function(l,k){ if(yy>y+bh-30) return; ctx.fillText(l,x+146,yy); yy+=lh; });
+      yy+=10;
+    });
+  }
+  var lx=140, ly=H-170; ctx.font='500 36px '+FX;
+  [['● полнолуние   ○ новолуние',T.muted],['затмения',KCOL.ecl],['звездопады',KCOL.met],['планеты',KCOL.opp],['Меркурий и Венера',KCOL.elong],['времена года',KCOL.season]].forEach(function(it,i){
+    if(i){ ctx.fillStyle=it[1]; ctx.beginPath(); ctx.arc(lx+10,ly-12,10,0,6.2832); ctx.fill(); lx+=32; }
+    ctx.fillStyle=T.muted; ctx.fillText(it[0],lx,ly); lx+=ctx.measureText(it[0]).width+50;
+  });
+  ctx.fillStyle=T.accent; ctx.font='500 40px '+FX; ctx.fillText(SITE_URL+' — что видно на небе сегодня',140,H-90);
+}
+var drawn=false;
+function go(){ S.fontsReady(['600 120px Cormorant','400 34px "Golos Text"','600 36px "Golos Text"']).then(function(){ try{ draw(); drawn=true; }catch(e){ document.getElementById('cpNote').textContent='Не получилось нарисовать календарь.'; } }); }
+yearSel.addEventListener('change',go); document.getElementById('cpTheme').addEventListener('change',go);
+document.getElementById('cpSave').addEventListener('click',function(){ if(!drawn) go(); S.canvasFile(cv,'astro-kalendar-'+yearSel.value+'.png'); });
+S.onLoc(function(){ if(drawn) go(); });
+if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); go(); } },{rootMargin:'400px'}); io.observe(box); } else go();
+})();
+
+/* ---------- 2.3: install the site as an app ---------- */
+(function(){
+var S=window.Site, $=function(s){ return document.getElementById(s); }, dlg=$('instDlg'), bar=$('instBar'), deferred=null;
+if(!dlg) return;
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document), android=/android/i.test(ua);
+function how(){
+  if(standalone) return '<p><b>Приложение уже установлено</b> — вы сейчас в нём.</p>';
+  var items=[];
+  if(ios) items.push('<li><b>iPhone и iPad (Safari)</b>Нажмите кнопку «Поделиться» внизу экрана (квадрат со стрелкой вверх), пролистайте и выберите «На экран „Домой“», затем «Добавить».</li>');
+  if(android||!ios) items.push('<li><b>Android (Chrome, Яндекс Браузер)</b>Откройте меню браузера (⋮ или ≡) и выберите «Установить приложение» или «Добавить на главный экран».</li>');
+  if(!ios&&!android) items.push('<li><b>Компьютер (Chrome, Edge, Яндекс Браузер)</b>Нажмите значок установки справа в адресной строке или в меню выберите «Установить „Космос“».</li>');
+  return (deferred?'<p>Нажмите «Установить сейчас» — или сделайте это вручную:</p>':'')+'<ul class="inst-how">'+items.join('')+'</ul>';
+}
+function open(e){ if(e) e.preventDefault(); $('instHow').innerHTML=how(); $('instGo').hidden=!deferred||standalone; dlg.hidden=false; bar.hidden=true; $('instClose').focus(); }
+function close(){ dlg.hidden=true; }
+document.addEventListener('click',function(e){ var t=e.target.closest('[data-inst]'); if(t) open(e); });
+$('instClose').addEventListener('click',close);
+dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!dlg.hidden) close(); });
+$('instGo').addEventListener('click',function(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; close(); }).catch(function(){}); });
+$('instNo').addEventListener('click',function(){ bar.hidden=true; S.store('inst.no',String(Date.now())); });
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; offer(); });
+window.addEventListener('appinstalled',function(){ deferred=null; bar.hidden=true; S.toast('Приложение установлено'); });
+var offered=false;
+function offer(){
+  if(offered||standalone) return; var no=+(S.load('inst.no')||0); if(Date.now()-no<30*864e5) return;
+  if(!(deferred||ios)) return; offered=true;
+  setTimeout(function(){ if(dlg.hidden) bar.hidden=false; },25000);
+}
+offer();
+})();
+
+/* ---------- 2.2: links to an object in the planetarium (#sky-Юпитер, #sky-M42, #sky-@ra,dec,label) ---------- */
+window.Site.onHash('sky-',function(rest){
+  if(!window.PL) return;
+  if(rest.charAt(0)==='@'){ var p=rest.slice(1).split(','), ra=parseFloat(p[0]), dec=parseFloat(p[1]); if(isFinite(ra)&&isFinite(dec)) window.PL.show({ra:ra,dec:dec,label:p.slice(2).join(',')||''}); }
+  else if(rest) window.PL.show({name:rest});
+  setTimeout(function(){ window.Site.goTo('planetarium'); },30);
+});
+
+/* ---------- 2.2: what is that bright dot? the brightest planets and stars in the chosen direction ---------- */
+(function(){
+var box=document.getElementById('bright'), out=document.getElementById('brOut'), A=window.Astronomy, S=window.Site;
+if(!box) return;
+if(!A){ out.innerHTML='<p class="muted">Расчёт положений не загрузился. Обновите страницу.</p>'; return; }
+var BODIES=[['Moon','Луна'],['Venus','Венера'],['Jupiter','Юпитер'],['Mars','Марс'],['Saturn','Сатурн'],['Mercury','Меркурий']];
+/* the brightest stars seen from Russia and Belarus: name, RA and Dec (J2000, degrees), magnitude, distance in light years (AT-HYG: Gaia DR3 and Hipparcos) */
+var STARS=[['Сириус',101.287,-16.716,-1.46,8.6],['Арктур',213.915,19.182,-0.05,36.7],['Вега',279.235,38.784,0.03,25.0],['Капелла',79.172,45.998,0.08,42.8],['Ригель',78.634,-8.202,0.13,863],['Процион',114.826,5.225,0.34,11.5],['Бетельгейзе',88.793,7.407,0.5,498],['Альтаир',297.696,8.868,0.77,16.7],['Альдебаран',68.98,16.509,0.85,66.6],['Антарес',247.352,-26.432,0.96,554],['Спика',201.298,-11.161,0.97,250],['Поллукс',116.329,28.026,1.14,33.8],['Фомальгаут',344.413,-29.622,1.16,25.1],['Денеб',310.358,45.28,1.25,1400],['Регул',152.093,11.967,1.35,79.3],['Кастор',113.65,31.888,1.58,50.9],['Шаула',263.402,-37.104,1.62,571],['Беллатрикс',81.283,6.35,1.64,252],['Алиот',193.507,55.96,1.77,82.6],['Мирфак',51.081,49.861,1.79,507],['Дубхе',165.932,61.751,1.79,123],['Альхена',99.428,16.399,1.93,109],['Полярная',37.955,89.264,1.98,433]];
+S.brightStars=STARS;
+var DIRNAME={0:'на севере',45:'на северо-востоке',90:'на востоке',135:'на юго-востоке',180:'на юге',225:'на юго-западе',270:'на западе',315:'на северо-западе'};
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function plural(n,a,b,c){ var m=n%100,k=n%10; return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c; }
+function hm(d){ return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }
+function mag(m){ return (m<0?'−':'')+Math.abs(m).toFixed(1).replace('.',',')+'ᵐ'; }
+function hor(body,t,obs){ var eq=A.Equator(body,t,obs,true,true); return A.Horizon(t,obs,eq.ra,eq.dec,'normal'); }
+/* now, or the moment it gets dark if the Sun is still up */
+function moment(){
+  var L=S.loc(), obs=new A.Observer(L.lat,L.lon,0), now=new Date();
+  if(hor('Sun',now,obs).altitude<-7) return {t:now,obs:obs,now:true};
+  var r=null; try{ r=A.SearchAltitude('Sun',obs,-1,now,1.2,-9); }catch(e){}
+  return {t:r?r.date:now,obs:obs,now:!r};
+}
+function height(alt){
+  if(alt>=65) return 'почти над головой';
+  if(alt<9) return 'низко, у самого горизонта';
+  var f=Math.round(alt/10); return 'примерно '+f+' '+plural(f,'кулак','кулака','кулаков')+' вытянутой руки над горизонтом';
+}
+function pick(dir){
+  var m=moment(), all=[];
+  BODIES.forEach(function(b){ try{ var h=hor(b[0],m.t,m.obs); var eq=A.Equator(b[0],m.t,m.obs,true,true); all.push({n:b[1],alt:h.altitude,az:h.azimuth,mag:A.Illumination(b[0],m.t).mag,km:eq.dist*149597870.7,kind:b[0]==='Moon'?'moon':'planet'}); }catch(e){} });
+  STARS.forEach(function(s){ var h=A.Horizon(m.t,m.obs,s[1]/15,s[2],'normal'); all.push({n:s[0],alt:h.altitude,az:h.azimuth,mag:s[3],ly:s[4],kind:'star'}); });
+  var list=all.filter(function(o){
+    if(o.alt<4) return false;
+    if(o.kind==='planet'&&o.mag>2.2) return false;
+    if(dir==='up') return o.alt>=60;
+    var d=Math.abs(((o.az-dir)%360+540)%360-180); return d<=35&&o.alt<72;
+  }).sort(function(a,b){ return a.mag-b.mag; }).slice(0,3);
+  return {m:m,list:list};
+}
+function dist(o){
+  if(o.kind==='star') return ' Расстояние: '+window.Site.fmtLy(o.ly)+'. Столько лет летит к нам её свет.';
+  return ' Расстояние: '+window.Site.fmtKm(o.km)+'. Свет от '+(/а$/.test(o.n)?'неё':'него')+' идёт '+window.Site.fmtLight(o.km/299792.458)+'.';
+}
+function kindText(o){
+  if(o.kind==='moon') return 'Луна';
+  if(o.kind==='planet') return 'Планета. Светит ровно и почти не мерцает';
+  return 'Звезда. Мерцает, у горизонта переливается разными цветами';
+}
+function show(dir){
+  [].forEach.call(box.querySelectorAll('[data-br]'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.br===String(dir))); });
+  var r=pick(dir==='up'?'up':+dir), where=dir==='up'?'над головой':DIRNAME[dir], html='';
+  if(!r.m.now) html+='<p class="muted">Сейчас ещё светло. Подсказка на время, когда стемнеет: около '+hm(r.m.t)+'.</p>';
+  if(!r.list.length){
+    html+='<p class="br-lead">'+(where.charAt(0).toUpperCase()+where.slice(1))+' сейчас нет очень ярких планет и звёзд.</p>'+
+      '<p class="br-tip">Если точка движется, это самолёт или спутник. Яркая точка, которая ровно плывёт по небу несколько минут, может быть МКС: время пролётов есть ниже.</p>';
+  } else {
+    var top=r.list[0];
+    html+='<p class="br-lead">Самое яркое '+where+': <b>'+esc(top.n)+'</b></p><ul class="tn-list">'+r.list.map(function(o){
+      return '<li><div class="tn-it"><b>'+esc(o.n)+'</b><span class="mono" title="Звёздная величина">'+mag(o.mag)+'</span></div><p>'+kindText(o)+'. Высота '+Math.round(o.alt)+'°, '+height(o.alt)+'.'+dist(o)+'</p>'+
+        '<button type="button" class="linkbtn" data-br-sky="'+esc(o.n)+'" data-br-t="'+(r.m.now?'':r.m.t.getTime())+'">Показать на небе</button></li>';
+    }).join('')+'</ul><p class="br-tip">Ровный свет — скорее планета, мерцает — звезда, мигает красным и зелёным — самолёт.</p>';
+  }
+  out.innerHTML=html;
+}
+box.addEventListener('click',function(e){
+  var b=e.target.closest('[data-br]'); if(b){ show(b.dataset.br); try{ localStorage.setItem('site.br',b.dataset.br); }catch(_){ } return; }
+  var s=e.target.closest('[data-br-sky]'); if(s&&window.PL){ window.PL.show({name:s.dataset.brSky,time:s.dataset.brT?+s.dataset.brT:null}); S.goTo('planetarium'); }
+});
+var last=null; try{ last=localStorage.getItem('site.br'); }catch(_){ }
+if(last) show(last);
 })();
 
 window.Site.ready();
